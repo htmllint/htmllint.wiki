@@ -1,6 +1,7 @@
 ## Welcome to the htmllint wiki! 
 
-Code Docs
+# Documentation
+##Code Docs
 * [[Manual|htmllint-manual]]
 * [[Requirements|the-written-requirements]]
 * [[Design Decisions|decisions]]
@@ -9,7 +10,7 @@ Code Docs
 * [[Design Document|design-document]]
 * [[Test Plan|test-plan]]
 
-Teamwork Docs
+##Teamwork Docs
 * [[Meetings|meeting-schedule]]
 * [[Rules|rules]]
 
