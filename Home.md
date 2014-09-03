@@ -1,5 +1,3 @@
-## Welcome to the htmllint wiki! 
-
 ## Documentation
 ### Code Docs
 * [[Manual|htmllint-manual]]
