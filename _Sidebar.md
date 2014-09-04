@@ -1,7 +1,8 @@
 [[Home]]  
 
-## Code Docs
+## Project Docs
 * [[Manual|htmllint-manual]]
+* [[Concept]]
 * [[Requirements|the-written-requirements]]
 * [[Design Decisions|decisions]]
 * [[Personas|personas]]
@@ -14,7 +15,7 @@
 * [[Team Rules|team-rules]]
 * [[Workflow|work-flow]]
 
-## Project Docs
+## htmllint Docs
 * [[Rules|rules]]
 
 ## Resources
