@@ -1,3 +1,5 @@
+[[Home]]  
+
 ## Code Docs
 * [[Manual|htmllint-manual]]
 * [[Requirements|the-written-requirements]]
