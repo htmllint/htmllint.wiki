@@ -13,6 +13,6 @@
 ##### Facebook
 * Instant Communication, right to our cell phones. This lets us respond to issues quickly.
 
-#### Website
+##### Website
 * The website is the "landing point", so to speak, for our project. It should link to the Wiki pages for more information, since they are easier to create and edit than full web pages on the site.
 
