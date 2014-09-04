@@ -1,4 +1,4 @@
-##### Links to specific deliverables:
+### Deliverables
 
 [Concept](https://github.com/htmllint/htmllint/wiki/Concept)  
 [Functional Spec](https://github.com/htmllint/htmllint/wiki/Functional-Spec)  
