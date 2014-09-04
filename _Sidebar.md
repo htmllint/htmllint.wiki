@@ -1,6 +1,6 @@
-[[Home]]  
+### [[Home]]  
 
-## Project Docs
+### Project Docs
 * [[Manual|htmllint-manual]]
 * [[Concept]]
 * [[Requirements|the-written-requirements]]
@@ -10,15 +10,15 @@
 * [[Design Document|design-document]]
 * [[Test Plan|test-plan]]
 
-## Team Docs
+### Team Docs
 * [[Meetings|meeting-schedule]]
 * [[Team Rules|team-rules]]
 * [[Workflow|work-flow]]
 
-## htmllint Docs
+### htmllint Docs
 * [[Rules|rules]]
 
-## Resources
+### Resources
 
 * [[Website|https://htmllint.github.io/]] - Introduction to Project
 * [[htmllint Google Group|https://groups.google.com/forum/#!forum/htmllint]] - Core Team Discussions
