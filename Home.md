@@ -1,20 +1,22 @@
-## Wiki
+### Project Docs
+* [[Manual|htmllint-manual]]
+* [[Concept]]
+* [[Requirements|the-written-requirements]]
+* [[Design Decisions|decisions]]
+* [[Personas|personas]]
+* [[Functional Specification|functional-spec]]
+* [[Design Document|design-document]]
+* [[Test Plan|test-plan]]
 
-##### Code Pages
-* [Rules](https://github.com/htmllint/htmllint/wiki/Rules)
-* [Manual](https://github.com/htmllint/htmllint/wiki/Manual)
+### Team Docs
+* [[Meetings|meeting-schedule]]
+* [[Team Rules|team-rules]]
+* [[Workflow|work-flow]]
 
-##### Team Pages
-* [Decisions](https://github.com/htmllint/htmllint/wiki/Decisions)
-* [Meeting Schedule](https://github.com/htmllint/htmllint/wiki/Meeting-Schedule)
-* [Team Rules](https://github.com/htmllint/htmllint/wiki/Team-Rules)
-* [Work Flow](https://github.com/htmllint/htmllint/wiki/Work-Flow)
+### htmllint Docs
+* [[Rules|rules]]
 
-##### Deliverables
-* [Concept](https://github.com/htmllint/htmllint/wiki/Concept)
-* [Functional Spec](https://github.com/htmllint/htmllint/wiki/Functional-Spec)
+### Resources
 
-## Resources
-
-* Project website - [http://htmllint.github.io](http://htmllint.github.io)
-* Google Group (invite only) - [htmllint](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/htmllint)
+* [[Website|https://htmllint.github.io/]] - Introduction to Project
+* [[htmllint Google Group|https://groups.google.com/forum/#!forum/htmllint]] - Core Team Discussions
