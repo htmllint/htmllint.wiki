@@ -1,7 +1,6 @@
-### Deliverables
+### Team Pages
 
-  [Concept](https://github.com/htmllint/htmllint/wiki/Concept)  
-  [Functional Spec](https://github.com/htmllint/htmllint/wiki/Functional-Spec)  
-  [User Stories](https://github.com/htmllint/htmllint/wiki/User-Stories)  
-  [Personas](https://github.com/htmllint/htmllint/wiki/Personas)  
+[Team Rules](https://github.com/htmllint/htmllint/wiki/Team-Rules)  
+[Meeting Schedule](https://github.com/htmllint/htmllint/wiki/Meeting-Schedule)  
+[Work Flow](https://github.com/htmllint/htmllint/wiki/Work-Flow)  
 
