@@ -1,4 +1,4 @@
-### [[Home]]  
+[[Home]]  
 
 ### Project Docs
 * [[Manual|htmllint-manual]]
