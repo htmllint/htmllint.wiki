@@ -10,7 +10,7 @@
 ## Team Docs
 * [[Meetings|meeting-schedule]]
 * [[Team Rules|team-rules]]
-* [[Workflow|workflow]]
+* [[Workflow|work-flow]]
 
 ## Project Docs
 * [[Rules|rules]]
