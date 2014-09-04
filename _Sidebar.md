@@ -1,5 +1,4 @@
-### Documentation
-#### Code Docs
+## Code Docs
 * [[Manual|htmllint-manual]]
 * [[Requirements|the-written-requirements]]
 * [[Design Decisions|decisions]]
@@ -8,11 +7,15 @@
 * [[Design Document|design-document]]
 * [[Test Plan|test-plan]]
 
-#### Teamwork Docs
+## Team Docs
 * [[Meetings|meeting-schedule]]
+* [[Team Rules|team-rules]]
+* [[Workflow|workflow]]
+
+## Project Docs
 * [[Rules|rules]]
 
-### Resources
+## Resources
 
 * [[Website|https://htmllint.github.io/]] - Introduction to Project
 * [[htmllint Google Group|https://groups.google.com/forum/#!forum/htmllint]] - Core Team Discussions
