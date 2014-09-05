@@ -5,7 +5,7 @@
 > patterns, goals, skills, attitudes, and environment, with a few fictional personal details
 > to make the persona a realistic character.
 
-### Persona 1: Eric Newby
+#### Persona 1: Eric Newby
 
 Mr. Newby is a novice developer with a few months of experience in web development. He's
 been reading some blog posts lately and realizes that linting his markup is important. He
@@ -15,7 +15,7 @@ He is a hobbyist and tends to work alone on his projects, so his usage is driven
 to learn. He doesn't want take too long configuring the project, he wants something quick
 and easy to get started with useful defaults.
 
-### Persona 2: Elflord Bates
+#### Persona 2: Elflord Bates
 
 Elflord is an expert developer with 20 years of web development experience. He is familiar
 with ancient tools like Bobby and Perl. Elflord works with a team of 13 other developers at
@@ -29,7 +29,7 @@ He happens to use Grunt, so he also needs a tool that easily integrates into his
 workflow. He doesn't want to waste time configuring the tool, because that would cut into
 ping pong time.
 
-### Persona 3: Jane Enaj
+#### Persona 3: Jane Enaj
 
 Jane is a freelancer. He is extremely intelligent (or thinks he is) and prefers not to lint
 his markup, because best practices don't apply to developers like him. However, he decides to
@@ -39,7 +39,7 @@ issues and deprecated markup.
 He wants extremely fine grain control and a useful output.
 
 ## User Stories
-User stories are 2-3 sentence descriptions of the tasks that different users will want to accomplish.
+> User stories are 2-3 sentence descriptions of the tasks that different users will want to accomplish.
 
 #### User Story 1
 I am a beginner to web programming. I'm not always sure what rules are correct for HTML. I need a tool that will check my code for validity so I know when I can expect it to work.
