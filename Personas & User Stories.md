@@ -1,4 +1,0 @@
-### Personas
-
-
-### User Stories
