@@ -89,7 +89,7 @@ A format specifier. Attribute names must conform to the given format.
 If set, the same attribute name cannot be repeated for a given tag.
 
 ####attr-no-unsafe-chars
-If set, unsafe characters may not be used in attribute values. <!---TODO-->
+If set, unsafe characters may not be used in attribute values.
 
 ####attr-value-quotes (default "double")
 * "double": Attribute values must be quoted using double quotes.
@@ -98,7 +98,7 @@ If set, unsafe characters may not be used in attribute values. <!---TODO-->
 * "none": No restriction.
 
 ####attr-value-not-empty
-If set, attribute values cannot be empty. <!---TODO "" allowed?-->
+If set, attribute values cannot be empty.
 
 ####id-unique
 If set, values for the `id` attribute may not be duplicated across
@@ -119,7 +119,7 @@ The required format for `id`s and `class`es is
 If set, the `alt` property must be set for `img` tags.
 
 ####src-not-empty
-If set, a source must be given for each `img` tag. <!---TODO-->
+If set, a source must be given for each `img` tag.
 
 ####href-type (default "none")
 * "absolute": All `href` tags must use absolute URLs.
