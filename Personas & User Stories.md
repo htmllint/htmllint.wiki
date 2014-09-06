@@ -42,10 +42,10 @@ He wants extremely fine grain control and a useful output.
 > User stories are 2-3 sentence descriptions of the tasks that different users will want to accomplish.
 
 #### User Story 1
-I am a beginner to web programming. I'm not always sure what rules are correct for HTML. I need a tool that will check my code for validity so I know when I can expect it to work.
+I am a beginner to web programming. I'm not always sure what rules are correct for HTML. I need a tool that will check my code for validity so I know when I can expect it to work. I use a full IDE for my coding, but the HTML linter that comes with my IDE doesn't let me turn off some options. I wish I had something fully customizable.
 
 #### User Story 2
-James Frootloop is part of a large web programming team at his work. They all are responsible for writing HTML templates, which leaves space for each of them to use different style in writing code. They need a tool that lets them conform to the same basic HTML practices.
+James Frootloop is part of a large web programming team at IBM. They all are responsible for writing HTML templates, which leaves space for each of them to use different style in writing code. They need a tool that lets them conform to the same basic HTML practices. They already use Nodejs and npm because of the many individual modules. 
 
 #### User Story 3
 I am a freelancer for a small company in Carrboro. I'm not consistently doing work in HTML, so I'd like to have an open-source solution to HTML-linting, or at least something that improves over time like I do. It would be even better if I could create my own rules so that my HTML across projects is similar.
