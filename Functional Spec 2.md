@@ -73,7 +73,7 @@ specifier is a requirement on the form of a string.
     in the same file.
 * `false`: No restriction.
 
-####indent-num-spaces (default `false`)
+####indent-num-spaces (default 4)
 The value of this option is either `false` or a positive integer. If it
 is a number and spaces are used for indentation, then the number of spaces
 must be a multiple of that number.
