@@ -23,6 +23,10 @@ an object with all of the properties of `o2` and all of the
 properties of `o1` which are not present in `o2`. Informally,
 it overwrites the values in `o1` using those in `o2`.
 
+The following presets are provided. Other presets may be defined.
+* `default`: The default values (given in the list of options below).
+* `none`: All options are set to `false`.
+
 ####With comments
 Options may be overwritten in the file being linted by using comments of
 the following form:
