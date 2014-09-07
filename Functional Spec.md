@@ -177,7 +177,7 @@ given format.
 ####alt-require
 If set, the `alt` property must be set for `img` tags.
 
-####src-not-empty
+####img-src-not-empty
 If set, a source must be given for each `img` tag.
 
 ####href-type (default `false`)
