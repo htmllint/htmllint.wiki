@@ -48,8 +48,9 @@ any number of options. If it is omitted or `null` then the value
 `{}` is used instead. Each option not specified will be set to its
 default value and each other option will be set to the specified value.
 
-For ease of use, presets may be defined by htmllint (none are specified
-here). Each preset is a valid input as the option argument to
+For ease of use, presets may be defined by htmllint.
+Presets are members of the object `htmllintPresets`.
+Each preset is a valid input as the option argument to
 `htmllint`. The function `merge` is also provided.
 `merge(o1, o2)`, where `o1` and `o2` are objects, returns
 an object with all of the properties of `o2` and all of the
