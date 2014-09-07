@@ -120,10 +120,10 @@ must be a multiple of that number.
 If set, special characters must be escaped.
 
 ####tag-self-close
-Choose between forcing the optional self-close / in void elements in
-html5 (html4 style) or not.  Void elements are defined as `area`, 
-`base`, `br`, `col`, `embed`, `hr`, `img`, `input`, `keygen`, `link`,
- `menuitem`, `meta`, `param`, `source`, `track`, and `wbr`.
+If set, void elements must be self-closed with `/`.
+The void elements are `area`, `base`, `br`, `col`, `embed`, `hr`, `img`,
+`input`, `keygen`, `link`, `menuitem`, `meta`, `param`, `source`, `track`,
+and `wbr`.
 
 ####tag-name-lowercase
 If set, tag names must be lowercase.
