@@ -47,10 +47,20 @@ If the value is a preset, then that preset is applied to the list of
 options using `merge`. Otherwise an error is given and linting halts.
 
 ###List of options
-Valid option values are listed in bullet points. If no values are
-specified, then the option is boolean and has only the valid values
-`true` and `false`. If no default is specified, the default
+Valid option values are listed in bullet points, or explicitly specified.
+If no values are specified, then the option is boolean and has only the
+valid values `true` and `false`. If no default is specified, the default
 value is `true`.
+
+The value `false` is valid for any option. If used, that option does not
+provide restrictions on the html input.
+
+The following values may be used for format specifiers. A format
+specifier is a requirement on the form of a string.
+* "lowercase": All letters are lowercase.
+* "underscore": Lowercase and underscore-separated.
+* "dash": Lowercase and separated by hyphens.
+* "camel": camelCase (or CamelCase).
 
 ####indent-style (default "nonmixed")
 * "tabs": Only tabs may be used for indentation.
@@ -58,6 +68,11 @@ value is `true`.
 * "nonmixed": Either tabs or spaces may be used, but not both
     in the same file.
 * `false`: No restriction.
+
+####indent-num-spaces (default `false`)
+The value of this option is either `false` or a positive integer. If it
+is a number and spaces are used for indentation, then the number of spaces
+must be a multiple of that number.
 
 ####spec-char-escape
 If set, special characters must be escaped.
@@ -74,7 +89,7 @@ The value of this option is a list of strings, each of which is a tag
 name. Tags with any of the given names are disallowed.
 
 ####disable-inline-style
-If set, inline styles may not be used.
+If set, inline styles (using the `style` attribute) may not be used.
 
 ####doctype-first
 If set, the doctype must be the first element in the file.
@@ -83,13 +98,17 @@ If set, the doctype must be the first element in the file.
 If set, the doctype must specify html5.
 
 ####attr-name-style (default "lowercase")
-A format specifier. Attribute names must conform to the given format.
+A format specifier, or `false`. If set, attribute names must conform to
+the given format.
 
 ####attr-no-duplication
 If set, the same attribute name cannot be repeated for a given tag.
 
 ####attr-no-unsafe-chars
 If set, unsafe characters may not be used in attribute values.
+The unsafe characters are those whose unicode values lie in the ranges
+0000-001f, 007f-009f, 00ad, 0600-0604, 070f, 17b4, 17b5,
+200c-200f, 2028-202f, 2060-206f, feff, fff0-ffff.
 
 ####attr-value-quotes (default "double")
 * "double": Attribute values must be quoted using double quotes.
@@ -98,7 +117,8 @@ If set, unsafe characters may not be used in attribute values.
 * `false`: No restriction.
 
 ####attr-value-not-empty
-If set, attribute values cannot be empty.
+If set, attribute values cannot be empty. This does not prevent the value
+`""`.
 
 ####id-unique
 If set, values for the `id` attribute may not be duplicated across
@@ -109,11 +129,8 @@ If set, the values for the `id` and `class` attributes may not
 use the keyword `ad`.
 
 ####id-class-value (default "underscore")
-The required format for `id`s and `class`es is
-* "underscore": Lowercase and underscore-separated.
-* "dash": Lowercase and separated by hyphens.
-* "camel": camelCase (or CamelCase).
-* `false`: No restriction.
+A format specifier, or `false`. If set, `id`s and `class`es must fit the
+given format.
 
 ####alt-require
 If set, the `alt` property must be set for `img` tags.
