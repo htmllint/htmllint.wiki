@@ -73,6 +73,8 @@ tag (aside from the unsupported tag name "htmllint").
 Attributes must be quoted. Attribute values are one of the following:
 * A JSON value, such as `false` or `["style", "b", "i"]`.
 * A string, differing from JSON because it is not quoted.
+* The symbol `$` followed by the name of a preset. In this case, the
+  value of that option in the given preset is used.
 Options do not allow string arguments such as `"false"` that can be
 parsed as valid JSON, so the above types cannot overlap.
 
