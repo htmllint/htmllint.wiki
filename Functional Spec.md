@@ -168,7 +168,9 @@ elements.
 
 ####id-class-ad-disabled
 If set, the values for the `id` and `class` attributes may not
-use the keyword `ad`.
+use the word "ad".
+This rule only restricts cases of the substring "ad" surrounded by
+non-alphanumeric characters.
 
 ####id-class-value (default "underscore")
 A format specifier, or `false`. If set, `id`s and `class`es must fit the
