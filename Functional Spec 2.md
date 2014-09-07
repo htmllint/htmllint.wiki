@@ -57,7 +57,7 @@ value is `true`.
 * "spaces": Only spaces may be used for indentation.
 * "nonmixed": Either tabs or spaces may be used, but not both
     in the same file.
-* "none": No restriction.
+* `false`: No restriction.
 
 ####spec-char-escape
 If set, special characters must be escaped.
@@ -95,7 +95,7 @@ If set, unsafe characters may not be used in attribute values.
 * "double": Attribute values must be quoted using double quotes.
 * "single": Attribute values must be quoted using single quotes.
 * "quoted": Attribute values must be quoted.
-* "none": No restriction.
+* `false`: No restriction.
 
 ####attr-value-not-empty
 If set, attribute values cannot be empty.
@@ -113,7 +113,7 @@ The required format for `id`s and `class`es is
 * "underscore": Lowercase and underscore-separated.
 * "dash": Lowercase and separated by hyphens.
 * "camel": camelCase (or CamelCase).
-* "none": No restriction.
+* `false`: No restriction.
 
 ####alt-require
 If set, the `alt` property must be set for `img` tags.
@@ -121,10 +121,10 @@ If set, the `alt` property must be set for `img` tags.
 ####src-not-empty
 If set, a source must be given for each `img` tag.
 
-####href-type (default "none")
+####href-type (default `false`)
 * "absolute": All `href` tags must use absolute URLs.
 * "relative": All `href` tags must use relative URLs.
-* "none": No restriction.
+* `false`: No restriction.
 
 ####csslint
 If set, scan css sections using csslint.
