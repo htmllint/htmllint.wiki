@@ -75,12 +75,14 @@ Attributes must be quoted. Attribute values are one of the following:
 * A string, differing from JSON because it is not quoted.
 * The symbol `$` followed by the name of a preset. In this case, the
   value of that option in the given preset is used.
+
 Options do not allow string arguments such as `"false"` that can be
 parsed as valid JSON, so the above types cannot overlap.
 
 Attribute names can be one of the following:
 * An option name.
 * The name "preset".
+
 If the name is "preset", then the attribute value must be a string.
 If the value is a preset, then that preset is applied to the list of
 options using `merge`. Otherwise an error is given and linting halts.
