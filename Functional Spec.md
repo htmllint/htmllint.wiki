@@ -122,6 +122,8 @@ If set, special characters must be escaped.
 ####tag-self-close
 Some names are required by the html5 specification to use self-closing
 tags. If set, this behavior is enforced.
+The tags tested are `area`, `base`, `basefont`, `br`, `col`, `frame`,
+`hr`, `img`, `input`, `isindex`, `link`, `meta`, `param`, and `embed`.
 
 ####tag-name-lowercase
 If set, tag names must be lowercase.
