@@ -7,7 +7,6 @@
 * [[Design Decisions|decisions]]
 * [[Personas & User Stories|Personas-&-user-stories]]
 * [[Functional Specification|functional-spec]]
-* [[Functional Specification 2|functional-spec-2]]
 * [[Design Document|design-document]]
 * [[Test Plan|test-plan]]
 
