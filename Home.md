@@ -18,6 +18,6 @@
 
 ### Resources
 
-* [[Website|https://htmllint.github.io/]] - Introduction to Project
-* [[htmllint Google Group|https://groups.google.com/forum/#!forum/htmllint]] - Core Team Discussions
-* [[Waffle.io|link=external=https://waffle.io/htmllint/htmllint]] - Task Allocation Interface
+* <a href=https://htmllint.github.io/ target="_blank">Website</a> - Introduction to Project
+* <a href=https://groups.google.com/forum/#!forum/htmllint target="_blank">htmllint Google Group</a> - Core Team Discussions
+* <a href=https://https://waffle.io/htmllint/htmllint target="_blank">Waffle.io</a> - Task Allocation Interface
