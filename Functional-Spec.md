@@ -1,4 +1,4 @@
-# Use Cases
+# User Types
 
 htmllint verifies that html files match certain specifications.
 This functionality is useful for almost anyone who writes html; a few
@@ -32,7 +32,7 @@ more specific cases are given below.
     javascript and without modifying the htmllint source.
 
 
-# Interfaces
+# Use Cases
 
 ## Modes of use
 There are three ways to use htmllint: using javascript, using a grunt
