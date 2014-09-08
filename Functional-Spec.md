@@ -28,12 +28,31 @@ more specifica cases are given below.
 8. Ease of reading output: Output should be concise but intuitive.
 9. Performance: Should finish small pages (under 100 KB) in under 1
     second.
+10. Extendability: Users should be able to add custom tests using
+    javascript and without modifying the htmllint source.
 
 
 # Interfaces
 
+## Modes of use
+There are two ways to use htmllint: using javascript, and using the
+command line.
+
+### Javascript
+After loading the htmllint npm module, call the function
+    new Linter().lint(html, opts)
+whose arguments are the html file to be linted (a string) and an option
+object (see below). The result is a list of errors; an exact definition
+is given below in the results section.
+
+### Command line
+Run the script provided by htmllint-cli using
+    $ htmllint file.html [options]
+The format of options is given below. The output will be a JSON-encoded
+version of the javascript output.
+
 ## Options
-The set of options for htmllint is stored in a single Javascript object.
+The set of options for htmllint is stored in a single javascript object.
 Each option is a single property of this object; it has a range of
 possible values specified below.
 If an option is ever assigned a value not in this range, an error will be
@@ -42,7 +61,7 @@ Each object has a default value, specified below.
 
 ### Option input
 #### As a function argument
-The options argument to `htmllint` is an object specifying values for
+The options argument to `lint` is an object specifying values for
 any number of options. If it is omitted or `null` then the value
 `{}` is used instead. Each option not specified will be set to its
 default value and each other option will be set to the specified value.
@@ -50,7 +69,7 @@ default value and each other option will be set to the specified value.
 For ease of use, presets may be defined by htmllint.
 Presets are members of the object `htmllintPresets`.
 Each preset is a valid input as the option argument to
-`htmllint`. The function `merge` is also provided.
+`lint`. The function `merge` is also provided.
 `merge(o1, o2)`, where `o1` and `o2` are objects, returns
 an object with all of the properties of `o2` and all of the
 properties of `o1` which are not present in `o2`. Informally,
@@ -70,6 +89,10 @@ If the comment brackets `<!--`, `-->` are replaced with normal
 angle brackets `<`, `>` then these comments give a valid html
 tag (aside from the unsupported tag name "htmllint").
 
+The given key-value pairs are applied sequentially, in the given order.
+Later assignments may overwrite earlier ones within the same tag without
+error.
+
 Attributes must be quoted. Attribute values are one of the following:
 * A JSON value, such as `false` or `["style", "b", "i"]`.
 * A string, differing from JSON because it is not quoted.
@@ -86,6 +109,11 @@ Attribute names can be one of the following:
 If the name is "preset", then the attribute value must be a string.
 If the value is a preset, then that preset is applied to the list of
 options using `merge`. Otherwise an error is given and linting halts.
+
+#### On the command line
+Each option to `htmllint` has the form `--key value`, where `key` and
+`value` are formatted identically to the html comment form described in
+the previous section, and treated identically.
 
 ### List of options
 Valid option values are listed in bullet points, or explicitly specified.
@@ -193,3 +221,16 @@ If set, scan css sections using csslint.
 
 #### jslint
 If set, scan javascript sections using jslint.
+
+## Output
+### In javascript
+The result of `lint` is a list of objects, each of which has the
+following properties:
+* `line`: The line number on which the error starts.
+* `column`: The column number on which the error starts.
+* `index`: The location (string index) where the error starts.
+* `msg`: An error message.
+
+### On the command line
+The result of `htmllint` is the JSON-encoded result of the javascript
+`lint` function.
