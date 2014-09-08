@@ -4,12 +4,12 @@ htmllint verifies that html files match certain specifications.
 This functionality is useful for almost anyone who writes html; a few
 more specific cases are given below.
 * A beginner to html wishes to verify that his or her test webpages are
-  correct and follow good practice.
+  correct and follow good practice. He will use JavaScript to call htmllinter.
 * The leader of a programming team at a company wants to maintain and
-  enforce a set of standards for the html documents the team writes.
+  enforce a set of standards for the html documents the team writes. They use Grunt for automation of tasks at will. 
 * A hobbyist web programmer or freelancer wants to make sure his or her
   html pages follow current standards, using a highly customizable tool
-  to account for his or her personal style decisions.
+  to account for his or her personal style decisions. He uses the command line to access npm modules for his work.
 
 
 # Design Principles
@@ -46,6 +46,11 @@ more specific cases are given below.
 ## Modes of use
 There are three ways to use htmllint: using javascript, using a grunt
 task, and using the command line.
+
+In all cases, a general form will be followed:
+
+1. User will select the options.
+2. User will run the steps below to call htmllint.
 
 ### Javascript
 After loading the htmllint npm module, you can simply call it:
