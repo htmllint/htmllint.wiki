@@ -11,6 +11,14 @@ more specific cases are given below.
   html pages follow current standards, using a highly customizable tool
   to account for his or her personal style decisions.
 
+
+# Design Principles
+
+* Follow a specified format for naming rules.
+* It should be possible to configure any rule.
+* Configurable rules should be highly flexible - meaning everything we can provide, we should provide.
+
+
 # Requirements (prioritized)
 
 1. The software will be compatible with Grunt and available via npm.
@@ -30,6 +38,7 @@ more specific cases are given below.
     second.
 10. Extendability: Users should be able to add custom tests using
     javascript and without modifying the htmllint source.
+ 
 
 
 # Use Cases
@@ -39,7 +48,7 @@ There are three ways to use htmllint: using javascript, using a grunt
 task, and using the command line.
 
 ### Javascript
-After loading the htmllint npm module, you can simple call it:
+After loading the htmllint npm module, you can simply call it:
 
 ```javascript
 var htmllint = require('htmllint');
