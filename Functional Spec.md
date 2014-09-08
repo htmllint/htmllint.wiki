@@ -2,7 +2,7 @@
 
 htmllint verifies that html files match certain specifications.
 This functionality is useful for almost anyone who writes html; a few
-more specifica cases are given below.
+more specific cases are given below.
 * A beginner to html wishes to verify that his or her test webpages are
   correct and follow good practice.
 * The leader of a programming team at a company wants to maintain and
