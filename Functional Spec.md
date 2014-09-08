@@ -1,3 +1,6 @@
+_This Functional Specification was reviewed on Monday, September 8. Changes are noted in <a href="https://github.com/htmllint/htmllint/wiki/Journal-of-Functional-Spec-Review" target="_blank"> this journal entry</a>._
+
+
 # User Types
 
 htmllint verifies that html files match certain specifications.
