@@ -35,22 +35,46 @@ more specific cases are given below.
 # Interfaces
 
 ## Modes of use
-There are two ways to use htmllint: using javascript, and using the
-command line.
+There are three ways to use htmllint: using javascript, using a grunt
+task, and using the command line.
 
 ### Javascript
-After loading the htmllint npm module, call the function
+After loading the htmllint npm module, you can simple call it:
 
-    new Linter().lint(html, opts)
+```javascript
+var htmllint = require('htmllint');
+
+// uses a default, global linter instance
+var output = htmllint(html, opts);
+// this is also functionally equivalent
+var myLinter = new htmllint.Linter();
+var output = myLinter.lint(html, opts);
+```
 
 whose arguments are the html file to be linted (a string) and an option
 object (see below). The result is a list of errors; an exact definition
 is given below in the results section.
 
+### Grunt Task
+The grunt task should follow the javascript mode of use closely. The 
+configuration for the grunt task should be as follows:
+
+```js
+{
+  src: ['any file globs here'],
+  options: {
+    // this object should be the same as the `opts` argument to 
+    // the htmllint function
+  }
+}
+```
+
 ### Command line
 Run the script provided by htmllint-cli using
 
-    $ htmllint file.html [options]
+```sh
+$ htmllint file.html [options]
+```
 
 The format of options is given below. The output will be a JSON-encoded
 version of the javascript output.
