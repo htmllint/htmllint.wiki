@@ -50,7 +50,7 @@ task, and using the command line.
 In all cases, a general form will be followed:
 
 1. User will select the options.
-2. User will run the steps below to call htmllint.
+2. Based on which mode of connection the user chooses (Grunt, JavaScript, Command Line), the user will follow the subheadings below.
 
 ### Javascript
 After loading the htmllint npm module, you can simply call it:
