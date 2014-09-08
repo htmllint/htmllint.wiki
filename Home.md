@@ -20,4 +20,4 @@
 
 * [[Website|https://htmllint.github.io/]] - Introduction to Project
 * [[htmllint Google Group|https://groups.google.com/forum/#!forum/htmllint]] - Core Team Discussions
-* [[Waffle.io|https://waffle.io/htmllint/htmllint]] - Task Allocation Interface
+* [[Waffle.io|link=external=https://waffle.io/htmllint/htmllint]] - Task Allocation Interface
