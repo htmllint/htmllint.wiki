@@ -1,39 +1,38 @@
-# The requirements
+# Use Cases
 
-For the benefit of all those working on the code for this project:
+htmllint verifies that html files match certain specifications.
+This functionality is useful for almost anyone who writes html; a few
+more specifica cases are given below.
+* A beginner to html wishes to verify that his or her test webpages are
+  correct and follow good practice.
+* The leader of a programming team at a company wants to maintain and
+  enforce a set of standards for the html documents the team writes.
+* A hobbyist web programmer or freelancer wants to make sure his or her
+  html pages follow current standards, using a highly customizable tool
+  to account for his or her personal style decisions.
 
-**Our goal is to make an HTML Linter tool with NodeJS and make this linter available through npm.**
+# Requirements (prioritized)
 
-## Functional Requirements (Services Needed)
-* Compatible with HTML5.
-* Compatible with Grunt.
-* Every thing must be configurable.
-
-## Usability, Availability Requirements (How Easy It Is)
-* Available via npm
-* Works with Grunt
-
-## Performance Requirements (Speed, Capacity, Memory)
-* Finished in under 1 second
-* Goes through all code
-
-## Error Handling Requirements (How to Handle)
-* Error includes full debug information on line number of HTML and section of Linter
-* Logged
-
-## Interface Requirements (User and Program)
-* npm module
-
-## Constraints Requirements (Systems and Tolerances)
-* 
-
-## Inverse Requirements (What will it NOT do?)
-* Correct HTML (forgiveness)
+1. The software will be compatible with Grunt and available via npm.
+2. Verification of basic HTML5 compliance
+    (e.g. matched angle brackets and tags).
+3. Verification of essential good practice like providing a source for
+    images and quoted attribute values.
+4. Verification of style issues like mixed tabs and spaces.
+5. Configurability: it should be possible to disable or modify any rule.
+6. Ease of configurability: the above should be simple, intuitive, and
+    consistent.
+7. Completeness of output: Output should include full debugging
+    information and give the rule violated as well as the column and
+    line number.
+8. Ease of reading output: Output should be concise but intuitive.
+9. Performance: Should finish small pages (under 100 KB) in under 1
+    second.
 
 
-# Use
+# Interfaces
 
-##Options
+## Options
 The set of options for htmllint is stored in a single Javascript object.
 Each option is a single property of this object; it has a range of
 possible values specified below.
@@ -41,8 +40,8 @@ If an option is ever assigned a value not in this range, an error will be
 given and the linter will halt.
 Each object has a default value, specified below.
 
-###Option input
-####As a function argument
+### Option input
+#### As a function argument
 The options argument to `htmllint` is an object specifying values for
 any number of options. If it is omitted or `null` then the value
 `{}` is used instead. Each option not specified will be set to its
@@ -61,7 +60,7 @@ The following presets are provided. Other presets may be defined.
 * `default`: The default values (given in the list of options below).
 * `none`: All options are set to `false`.
 
-####With comments
+#### With comments
 Options may be overwritten in the file being linted by using comments of
 the following form:
     <!-- htmllint key1="value1" key2="value2" -->
@@ -88,7 +87,7 @@ If the name is "preset", then the attribute value must be a string.
 If the value is a preset, then that preset is applied to the list of
 options using `merge`. Otherwise an error is given and linting halts.
 
-###List of options
+### List of options
 Valid option values are listed in bullet points, or explicitly specified.
 If no values are specified, then the option is boolean and has only the
 valid values `true` and `false`. If no default is specified, the default
@@ -104,93 +103,93 @@ specifier is a requirement on the form of a string.
 * "dash": Lowercase and separated by hyphens.
 * "camel": camelCase (or CamelCase).
 
-####indent-style (default "nonmixed")
+#### indent-style (default "nonmixed")
 * "tabs": Only tabs may be used for indentation.
 * "spaces": Only spaces may be used for indentation.
 * "nonmixed": Either tabs or spaces may be used, but not both
     in the same file.
 * `false`: No restriction.
 
-####indent-num-spaces (default 4)
+#### indent-num-spaces (default 4)
 The value of this option is either `false` or a positive integer. If it
 is a number and spaces are used for indentation, then the number of spaces
 must be a multiple of that number.
 
-####spec-char-escape
+#### spec-char-escape
 If set, special characters must be escaped.
 
-####tag-self-close
+#### tag-self-close
 If set, void elements must be self-closed with `/`.
 The void elements are `area`, `base`, `br`, `col`, `embed`, `hr`, `img`,
 `input`, `keygen`, `link`, `menuitem`, `meta`, `param`, `source`, `track`,
 and `wbr`.
 
-####tag-name-lowercase
+#### tag-name-lowercase
 If set, tag names must be lowercase.
 
-####disallowed-tags (default `["style", "b", "i"]`)
+#### disallowed-tags (default `["style", "b", "i"]`)
 The value of this option is a list of strings, each of which is a tag
 name. Tags with any of the given names are disallowed.
 
-####disable-inline-style
+#### disable-inline-style
 If set, inline styles (using the `style` attribute) may not be used.
 
-####doctype-first
+#### doctype-first
 If set, the doctype must be the first element in the file.
 
-####doctype-html5
+#### doctype-html5
 If set, the doctype must specify html5.
 
-####attr-name-style (default "lowercase")
+#### attr-name-style (default "lowercase")
 A format specifier, or `false`. If set, attribute names must conform to
 the given format.
 
-####attr-no-duplication
+#### attr-no-duplication
 If set, the same attribute name cannot be repeated for a given tag.
 
-####attr-no-unsafe-chars
+#### attr-no-unsafe-chars
 If set, unsafe characters may not be used in attribute values.
 The unsafe characters are those whose unicode values lie in the ranges
 0000-001f, 007f-009f, 00ad, 0600-0604, 070f, 17b4, 17b5,
 200c-200f, 2028-202f, 2060-206f, feff, fff0-ffff.
 
-####attr-value-quotes (default "double")
+#### attr-value-quotes (default "double")
 * "double": Attribute values must be quoted using double quotes.
 * "single": Attribute values must be quoted using single quotes.
 * "quoted": Attribute values must be quoted.
 * `false`: No restriction.
 
-####attr-value-not-empty
+#### attr-value-not-empty
 If set, attribute values cannot be empty. This does not prevent the value
 `""`.
 
-####id-unique
+#### id-unique
 If set, values for the `id` attribute may not be duplicated across
 elements.
 
-####id-class-ad-disabled
+#### id-class-ad-disabled
 If set, the values for the `id` and `class` attributes may not
 use the word "ad".
 This rule only restricts cases of the substring "ad" surrounded by
 non-alphanumeric characters.
 
-####id-class-value (default "underscore")
+#### id-class-value (default "underscore")
 A format specifier, or `false`. If set, `id`s and `class`es must fit the
 given format.
 
-####alt-require
+#### alt-require
 If set, the `alt` property must be set for `img` tags.
 
-####img-src-not-empty
+#### img-src-not-empty
 If set, a source must be given for each `img` tag.
 
-####href-type (default `false`)
+#### href-type (default `false`)
 * "absolute": All `href` tags must use absolute URLs.
 * "relative": All `href` tags must use relative URLs.
 * `false`: No restriction.
 
-####csslint
+#### csslint
 If set, scan css sections using csslint.
 
-####jslint
+#### jslint
 If set, scan javascript sections using jslint.
