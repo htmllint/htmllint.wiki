@@ -3,7 +3,7 @@
 * [[Concept]]
 * [[Requirements|the-written-requirements]]
 * [[Design Decisions|decisions]]
-* [[Personas|personas]]
+* [[Personas & User Stories|Personas-&-user-stories]]
 * [[Functional Specification|functional-spec]]
 * [[Design Document|design-document]]
 * [[Test Plan|test-plan]]
