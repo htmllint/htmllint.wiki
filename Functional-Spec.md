@@ -87,6 +87,7 @@ configuration for the grunt task should be as follows:
 Run the script provided by htmllint-cli using
 
 ```sh
+$ npm install -g htmllint-cli
 $ htmllint file.html [options]
 ```
 
