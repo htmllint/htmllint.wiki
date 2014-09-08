@@ -40,14 +40,18 @@ command line.
 
 ### Javascript
 After loading the htmllint npm module, call the function
+
     new Linter().lint(html, opts)
+
 whose arguments are the html file to be linted (a string) and an option
 object (see below). The result is a list of errors; an exact definition
 is given below in the results section.
 
 ### Command line
 Run the script provided by htmllint-cli using
+
     $ htmllint file.html [options]
+
 The format of options is given below. The output will be a JSON-encoded
 version of the javascript output.
 
@@ -82,9 +86,11 @@ The following presets are provided. Other presets may be defined.
 #### With comments
 Options may be overwritten in the file being linted by using comments of
 the following form:
+
     <!-- htmllint key1="value1" key2="value2" -->
       ...
     <!-- /htmllint -->
+
 If the comment brackets `<!--`, `-->` are replaced with normal
 angle brackets `<`, `>` then these comments give a valid html
 tag (aside from the unsupported tag name "htmllint").
