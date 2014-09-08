@@ -262,5 +262,16 @@ following properties:
 * `msg`: An error message.
 
 ### On the command line
-The result of `htmllint` is the JSON-encoded result of the javascript
-`lint` function.
+The `htmllint` command should output one line per issue raised by 
+the linter, where each line is of the format:
+
+```handlebars
+{{! this line is a valid handlebars template where the data
+object is an issue emitted from the linter }}
+({{line}}, {{column}}): {{msg}}
+```
+
+### Grunt task
+The result of the `htmllint` grunt task should be the same as the 
+command line output (excluding the output that `grunt` gives out of
+course).
