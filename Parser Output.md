@@ -3,13 +3,13 @@ structures (DOM objects) of the following form:
 
 ```JSON
 {
-  location: { line: <int>, column: <int> },
-  name: <string>,
-  attrib: <object>,
-  open: <string>,
-  close: <string>,
-  content: [<DOM>],
-  context: <string>
+  "location": { "line": <int>, "column": <int> },
+  "name": <string>,
+  "attrib": <object>,
+  "open": <string>,
+  "close": <string>,
+  "content": [<DOM>],
+  "context": <string>
 }
 ```
 
