@@ -1,7 +1,7 @@
 # Architecture
 
 <img src="https://docs.google.com/drawings/d/1ts1scZKStyA-cybkwlKxXLf_4Q9XhRmw4dzRRvhjG1E/pub?w=1398&amp;h=714">
-<a href="https://docs.google.com/drawings/d/1ts1scZKStyA-cybkwlKxXLf_4Q9XhRmw4dzRRvhjG1E/pub?w=1398&h=714" target="_blank">See a larger version on Google Draw</a>
+<a href="https://docs.google.com/drawings/d/1ts1scZKStyA-cybkwlKxXLf_4Q9XhRmw4dzRRvhjG1E/edit" target="_blank">See a larger version on Google Draw</a>
 
 # Decomposition
 
