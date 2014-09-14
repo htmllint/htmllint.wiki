@@ -19,4 +19,5 @@ which returns a list of errors.
 If defined, the rule is a line rule.
 
 ### `process(ASTnode, opts)`
-If defined, the rule is an element rule.
+If defined, the rule is an element rule. It may define a `filter`
+property specifying which AST nodes should be passed to it.
