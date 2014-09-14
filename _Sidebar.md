@@ -10,6 +10,7 @@
 * [[Design Document|design-document]]
 * [[Test Plan|test-plan]]
 * [[Parser Output|parser-output]]
+* [[Architecture|architecture]]
 
 ### Team Docs
 * [[Meetings|meeting-schedule]]
