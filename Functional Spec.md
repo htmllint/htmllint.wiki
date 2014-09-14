@@ -276,8 +276,9 @@ The result of `lint` is a list of objects, each of which has the
 following properties:
 * `line`: The line number on which the error starts.
 * `column`: The column number on which the error starts.
-* `index`: The location (string index) where the error starts.
 * `msg`: An error message.
+* `errcode`: An error code. Error codes will be enumerated and defined
+  outside this spec.
 
 ### On the command line
 The `htmllint` command should output one line per issue raised by 
