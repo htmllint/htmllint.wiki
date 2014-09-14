@@ -6,6 +6,7 @@ structures (DOM objects) of the following form:
   "location": { "line": <int>, "column": <int> },
   "name": <string>,
   "attrib": <object>,
+  "parent": <DOM>,
   "open": <string>,
   "close": <string>,
   "content": [<DOM>],
@@ -40,3 +41,67 @@ tag.
 ## Representing text
 Text is represented by an object with only the `location` and `context`
 properties set. `context` gives the text as a raw string.
+
+# Example input and output
+Input:
+```html
+<body prop="value" prop2='val'><div id="Hello, World!">
+  Some text</dIv>
+  <div>abcd<b/>efgh</div>
+</body>
+```
+
+Output:
+```javascript
+body = {
+  location: { "line": 1, "column": 1 },
+  name: "body",
+  attrib: { prop: "value", prop2: "val" },
+  parent: null,
+  open: "body prop=\"value\" prop2='val'",
+  close: "body",
+  content: [div1, div2],
+  context: ""
+};
+
+div1 = {
+  location: { "line": 1, "column": 33 },
+  name: "div",
+  attrib: { id: "Hello, World!" },
+  parent: body,
+  open: 'div id="Hello, World!"',
+  close: "dIv",
+  content: [text1],
+  context: ""
+};
+
+div2 = {
+  location: { "line": 3, "column": 3 },
+  name: "div",
+  attrib: {},
+  parent: body,
+  open: "div",
+  close: "div",
+  content: [btag, text2],
+  context: "\n  "
+};
+
+text1 = {
+  location: { "line": 2, "column": 3 },
+  context: "\n  Some text"
+};
+
+btag = {
+  location: { "line": 3, "column": 12 },
+  name: "b",
+  attrib: {},
+  parent: body,
+  open: "b",
+  context: "abcd"
+};
+
+text2 = {
+  location: { "line": 2, "column": 16 },
+  context: "efgh"
+};
+```
