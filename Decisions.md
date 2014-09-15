@@ -58,5 +58,5 @@ Our proof of concept app passed every dom element to every rule.  This created i
 
 Should we be able to embed config flags within lines or should config flags have their own lines?
 * config flags within lines might be useful (examples?  also audience, (would anyone who uses a linter be writing the kind of code this would be useful to support)?)
-* if flags have their own lines, figuring out their context is much cleaner.
+* if flags have their own lines, figuring out their context is much cleaner.  if we let flags be within lines, we would have to store indices as well as line numbers.
 * We aren't sure about this yet.
