@@ -2,26 +2,25 @@
 
 ### Project Docs
 * [[Manual|htmllint-manual]]
-* [[Concept]]
-* [[Requirements|the-written-requirements]]
-* [[Personas & User Stories|Personas-&-user-stories]]
 * [[Functional Specification|functional-spec]]
 * [[Design Document|design-document]]
   * [[Architecture|architecture]]
   * [[Parser Output|parser-output]]
   * [[Rule Design|rule-design]]
   * [[Design Decisions|decisions]]
+
+### Development Docs
+* [[Concept]]
+* [[Requirements|the-written-requirements]]
+* [[Personas & User Stories|Personas-&-user-stories]]
 * [[Test Plan|test-plan]]
-
-
+* [[Rules|rules]]
 
 ### Team Docs
 * [[Meetings|meeting-schedule]]
 * [[Team Rules|team-rules]]
 * [[Workflow|work-flow]]
 
-### htmllint Docs
-* [[Rules|rules]]
 
 ### Resources
 
