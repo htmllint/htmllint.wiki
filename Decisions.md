@@ -1,18 +1,33 @@
-## Our decisions and why we made them should go here.
+# Decisions
+Our decisions and why we made them should go here.
 
-### Project Organization
-##### Github
+## Project Organization
+#### Github
 * All the code goes on GitHub, for Version Control.
 * We also have the Wiki on Github, to keep it "close to" the code, so to speak.
 
-##### Google Group
+#### Google Group
 * We have a private Google Group for discussion threads on certain functionality.
 * It is private so we can feel free to ask any question to one another.
 * We are using it over Gitter or Facebook because it allows us to better see the history of conversations.
 
-##### Facebook
+#### Facebook
 * Instant Communication, right to our cell phones. This lets us respond to issues quickly.
 
-##### Website
+#### Website
 * The website is the "landing point", so to speak, for our project. It should link to the Wiki pages for more information, since they are easier to create and edit than full web pages on the site.
 
+## Inline Configuration
+
+Our client requested that we include some sort of mechanism for altering the options configuration within an html file.  We were split between two methods of implementing this.  The first was to attach configuration flags to DOM objects, the second was to attach them to sets of lines.
+The first option was good because
+* It has a one-to-one correlation with calls to rules that have process functions
+* you would not have to explicitly close/reset the configuration
+It was not good because
+* It would be tricky to implement (user could create nested, possibly conflicting configurations)
+* Each DOM object the user intends to lint with inline configuration would need to be flagged separately
+
+The second option was good because
+* Easier to implement
+* Our client wanted it that way
+* Because it's a recognizable config pattern to jslint users.
