@@ -31,3 +31,15 @@ The second option was good because
 * Easier to implement
 * Our client wanted it that way
 * Because it's a recognizable config pattern to jslint users.
+
+## Forking htmlparser2
+
+Our initial proof-of-concept app included a parser as a library.  This was good because
+* The parser was fast
+* No reinventing the wheel
+This was bad because the parser was fast because its output was limited
+* We couldn't reliably pull out line numbers
+* We couldn't view attribute quotation marks 
+* We couldn't implement rules that depended on context
+We decided to fork htmlparser2 and not support it as a parser because having more than one parser would have been unwieldy.
+
