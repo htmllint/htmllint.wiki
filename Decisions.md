@@ -37,9 +37,26 @@ The second option was good because
 Our initial proof-of-concept app included a parser as a library.  This was good because
 * The parser was fast
 * No reinventing the wheel
+
 This was bad because the parser was fast because its output was limited
 * We couldn't reliably pull out line numbers
 * We couldn't view attribute quotation marks 
 * We couldn't implement rules that depended on context
 We decided to fork htmlparser2 and not support it as a parser because having more than one parser would have been unwieldy.
 
+## structure of the inline configuration object
+
+In order for the linter to give the rules the information they need, it needs to know the current configuration for all dom objects.  in order to support inline configuration, we need to parse the html for configuration flags. and store all of those configurations.  We talked about doing this two ways - by storing a configuration each time we hit a new configuration flag or by storing diffs and building up the configuration as we traverse the AST and pass nodes to the rules.
+* We decided to store diffs and build up the configuration, because it should be more efficient with processing and memory?
+
+## How rules should subscribe/filter ast nodes
+
+Our proof of concept app passed every dom element to every rule.  This created inefficiencies as some rules only apply to certain tags.  We wanted rules to be able to specify which tags should be passed to them.  There were two ways of doing this we discussed - storing this information in the name of the function the rule called and storing this information in a property called filter.
+* We decided to store this information in a property because it was cleaner?
+
+## Context of the inline configuration flags
+
+Should we be able to embed config flags within lines or should config flags have their own lines?
+* config flags within lines might be useful (examples?  also audience, (would anyone who uses a linter be writing the kind of code this would be useful to support)?)
+* if flags have their own lines, figuring out their context is much cleaner.
+* We aren't sure about this yet.
