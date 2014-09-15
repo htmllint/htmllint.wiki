@@ -47,7 +47,7 @@ We decided to fork htmlparser2 and not support it as a parser because having mor
 ## structure of the inline configuration object
 
 In order for the linter to give the rules the information they need, it needs to know the current configuration for all dom objects.  in order to support inline configuration, we need to parse the html for configuration flags. and store all of those configurations.  We talked about doing this two ways - by storing a configuration each time we hit a new configuration flag or by storing diffs and building up the configuration as we traverse the AST and pass nodes to the rules.
-* We decided to store diffs and build up the configuration, because it should be more efficient with processing and memory?
+* We decided to store diffs and build up the configuration, because it should be more efficient with processing and memory.
 
 ## How rules should subscribe/filter ast nodes
 
