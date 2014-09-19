@@ -10,7 +10,7 @@ structures (DOM objects) of the following form:
   "open": <string>,
   "close": <string>,
   "content": [<DOM>],
-  "context": <string>
+  "prev": <string>
 }
 ```
 
@@ -34,13 +34,13 @@ Empty for self-closing tags.
 #### Content
 A list of DOM objects contained in this DOM object.
 
-#### Context
+#### Prev
 The string between the last `>` character and the opening `<` of this
 tag.
 
 ## Representing text
 Text is represented by an object with only the `location` and `context`
-properties set. `context` gives the text as a raw string.
+properties set. `prev` gives the text as a raw string.
 
 # Example input and output
 Input:
@@ -61,7 +61,7 @@ body = {
   open: "body prop=\"value\" prop2='val'",
   close: "body",
   content: [div1, div2],
-  context: ""
+  prev: ""
 };
 
 div1 = {
@@ -72,7 +72,7 @@ div1 = {
   open: 'div id="Hello, World!"',
   close: "dIv",
   content: [text1],
-  context: ""
+  prev: ""
 };
 
 div2 = {
@@ -83,12 +83,12 @@ div2 = {
   open: "div",
   close: "div",
   content: [btag, text2],
-  context: "\n  "
+  prev: "\n  "
 };
 
 text1 = {
   location: { "line": 2, "column": 3 },
-  context: "\n  Some text"
+  prev: "\n  Some text"
 };
 
 btag = {
@@ -97,11 +97,11 @@ btag = {
   attrib: {},
   parent: body,
   open: "b",
-  context: "abcd"
+  prev: "abcd"
 };
 
 text2 = {
   location: { "line": 2, "column": 16 },
-  context: "efgh"
+  prev: "efgh"
 };
 ```
