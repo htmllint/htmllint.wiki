@@ -36,3 +36,19 @@ The mechanics of feature branches are important, but I figure I would take a bit
 ## Useful resources
 
 The idea of feature branches is not new, [this illustration from github](https://guides.github.com/introduction/flow/index.html) is worth taking a look at if you aren't familiar with git. If you want to dive deeper, take a look at [Pro Git](http://git-scm.com/book).
+
+Also, typing everything out gets ridiculous, so look into adding some git aliases (located in `~/.gitconfig`). Here are some of mine:
+
+```ini
+co = checkout
+st = status -sb
+br = branch
+feat = checkout -b
+cm = commit -m
+wip = commit -am "WIP"
+undo = reset HEAD~1 --mixed
+amend = commit --amend
+lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%C(bold blue)<%an>%Creset' --abbrev-commit
+```
+
+I also like using [tig](https://github.com/jonas/tig), but I'm definitely not a master at it. GUIs are fine too (for looking at change sets, history, etc.)
