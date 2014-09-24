@@ -31,7 +31,7 @@ The point of having a feature branch model is simple. Feature branches allow dev
 
 However, developing in isolation can be dangerous if you do it for too long. Your code could get very behind others, so it might be useful to do a test integration every now and then (do a git rebase).
 
-The mechanics of feature branches are important, but I figure I would take a bit of time to explain how they should be used. Taking from the [agile manifesto](http://agilemanifesto.org/), it's important not to get lose in this structure of making feature branches and integrating your work sets into the master branch. Remember that you have a team, it's important to discuss changes with them. This doesn't necessarily mean you need to discuss every change before you make them, but if you find yourself never making any meaningful interactions with your team then you are doing it wrong.
+The mechanics of feature branches are important, but I figure I would take a bit of time to explain how they should be used. Taking from the [agile manifesto](http://agilemanifesto.org/), it's important not to get lost in this structure of making feature branches and integrating your work sets into the master branch. Remember that you have a team, it's important to discuss changes with them. This doesn't necessarily mean you need to discuss every change before you make them, but if you find yourself never making any meaningful interactions with your team then you are doing it wrong.
 
 ## Useful resources
 
