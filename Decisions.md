@@ -32,6 +32,10 @@ The second option was good because
 * Our client wanted it that way
 * Because it's a recognizable config pattern to jslint users.
 
+### Further decision on Inline Rules
+
+We decided to not have a close or revert option when we're creating configurations because in a multiuser workflow, adding a new inline configuration would change the behaviour of reverts later in the document, and this might lead to confusion.
+
 ## Forking htmlparser2
 
 Our initial proof-of-concept app included a parser as a library.  This was good because
