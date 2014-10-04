@@ -12,4 +12,4 @@ module.exports = {
 };
 ```
 
-These utility functions will be mixed into the `lodash` library, so knife already has all of the lodash functions.
+These utility functions will be mixed into an empty object and exported as knife.
