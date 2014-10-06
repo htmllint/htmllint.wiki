@@ -13,6 +13,7 @@
 * [[Personas & User Stories|Personas-&-user-stories]]
 * [[Test Plan|test-plan]]
 * [[Rules|rules]]
+* [[Test Input|test]]
 
 ### Team Docs
 * [[Meetings|meeting-schedule]]
