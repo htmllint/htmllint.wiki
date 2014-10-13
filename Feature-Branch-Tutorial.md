@@ -12,9 +12,21 @@ $ git add the-file-that-changed.js # add changes you made to a certain file
 $ git status # prints all of the changes that are in the current working tree
 $ git commit -m "the commit message" # add the changes to the git history
 $ git push origin feature/XXX-nnnn
+# repeat the 'add' through 'push' steps as necessary with your changes
 # eventually, the feature is complete and it is time to integrate
-$ git rebase master # play your changes on the most recent version of master
 # NOTE: you might have to pull the most recent changes on master before rebasing...
+$ git checkout master
+$ git pull # updates your branch, which is now master
+$ git checkout feature/XXX-nnnn # go back
+# now we can start the rebase
+$ git rebase master # play your changes on the most recent version of master
+# NOTE: this is where issues will pop up. If they do, go to your text editor and fix the problems.
+# they will be shown to you. You can also do
+$ git status # see all the problems
+# Then do
+$ git add --all # add those fixes
+$ git rebase --continue # keep going with the rebase
+# Now the rebase is done. Your feature branch has everything from master, plus your stuff. Now move to master.
 $ git checkout master
 $ git merge feature/XXX-nnnn # hopefully this does a fast forward
 # if there are merge errors, resolve them (link will be provided explaining this)
