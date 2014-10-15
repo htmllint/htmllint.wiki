@@ -186,12 +186,12 @@ specifier is a requirement on the form of a string.
     in the same file.
 * `false`: No restriction.
 
-#### indent-num-spaces (default 4)
+#### indent-width (default 4)
 The value of this option is either `false` or a positive integer. If it
 is a number and spaces are used for indentation, then the number of spaces
 must be a multiple of that number.
 
-#### spec-char-escape
+#### text-escape-spec-char
 If set, special characters must be escaped.
 
 #### tag-self-close
@@ -203,11 +203,11 @@ and `wbr`.
 #### tag-name-lowercase
 If set, tag names must be lowercase.
 
-#### disallowed-tags (default `["style", "b", "i"]`)
+#### tag-bans (default `["style", "b", "i"]`)
 The value of this option is a list of strings, each of which is a tag
 name. Tags with any of the given names are disallowed.
 
-#### disable-inline-style
+#### attr-bans
 If set, inline styles (using the `style` attribute) may not be used.
 
 #### doctype-first
@@ -220,48 +220,58 @@ If set, the doctype must specify html5.
 A format specifier, or `false`. If set, attribute names must conform to
 the given format.
 
-#### attr-no-duplication
+#### attr-no-dup
 If set, the same attribute name cannot be repeated for a given tag.
 
-#### attr-no-unsafe-chars
+#### attr-no-unsafe-char
 If set, unsafe characters may not be used in attribute values.
 The unsafe characters are those whose unicode values lie in the ranges
 0000-001f, 007f-009f, 00ad, 0600-0604, 070f, 17b4, 17b5,
 200c-200f, 2028-202f, 2060-206f, feff, fff0-ffff.
 
-#### attr-value-quotes (default "double")
+#### attr-quote-style (default "double")
 * "double": Attribute values must be quoted using double quotes.
 * "single": Attribute values must be quoted using single quotes.
 * "quoted": Attribute values must be quoted.
 * `false`: No restriction.
 
-#### attr-value-not-empty
+#### attr-req-value
 If set, attribute values cannot be empty. This does not prevent the value
 `""`.
 
-#### id-unique
+#### id-no-dup
 If set, values for the `id` attribute may not be duplicated across
 elements.
 
-#### id-class-ad-disabled
+#### id-class-no-ad
 If set, the values for the `id` and `class` attributes may not
 use the word "ad".
 This rule only restricts cases of the substring "ad" surrounded by
 non-alphanumeric characters.
 
-#### id-class-value (default "underscore")
+#### id-class-style (default "underscore")
 A format specifier, or `false`. If set, `id`s and `class`es must fit the
 given format.
 
-#### alt-require
+#### img-req-alt
 If set, the `alt` property must be set for `img` tags.
 
-#### img-src-not-empty
+#### img-req-src
 If set, a source must be given for each `img` tag.
 
-#### href-type (default `false`)
+#### href-style (default `false`)
 * "absolute": All `href` tags must use absolute URLs.
 * "relative": All `href` tags must use relative URLs.
+* `false`: No restriction.
+
+#### label-req-for
+If set, the `for` attribute is required for label elements.
+
+#### line-end-style (default "lf")
+Line endings must conform to the given style.
+* "lf": Unix style, ending in LF.
+* "crlf": Windows style, ending in CRLF.
+* "cr": Ending in CR.
 * `false`: No restriction.
 
 #### csslint
