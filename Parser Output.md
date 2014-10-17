@@ -1,46 +1,142 @@
 The parser for htmllint should accept a string and output an array of
 structures (DOM objects) of the following form:
 
-```JSON
+```JavaScript
+// A DOM OBJECT
 {
-  "location": { "line": <int>, "column": <int> },
+  // element information
+  "type": <string>,
   "name": <string>,
-  "attrib": <object>,
+  "index": <number>,
+
+  // attribute information 
+  "attribs": <object>, // detailed below
+  "attribsArr": <string>[], // currently NOT set - see DomBuilder.js
+  "dupes": <string>[],
+
+  // tree information
+  "children": <DOM>[],
+  "next": <DOM>,
+  "prev": <DOM>,
   "parent": <DOM>,
+
+  // tag information ('close' information is included if element is non-void)
   "open": <string>,
+  "openIndex": <number>,
+  "openLineCol": <array>,
   "close": <string>,
-  "content": [<DOM>],
-  "prev": <string>
+  "closeIndex": <array>,
+  "closeLineCol": <number>,
+}
+```
+```JavaScript
+// AN ATTRIBS OBJECT
+[
+  'attribName1': {
+      'value': <string>,
+      'nameIndex': <number>,
+      'valueIndex': <number>,
+      'attributeContext': <string>,
+      'nameLineCol': <array>,
+      'valueLineCol': <array>,
+  },
+  'attribName2': {
+      'value': <string>,
+      'nameIndex': <number>,
+      'valueIndex': <number>,
+      'attributeContext': <string>,
+      'nameLineCol': <array>,
+      'valueLineCol': <array>,
+  },
+]
+```
+```JavaScript
+// A TEXT OBJECT
+{
+  "type": <string>,
+  "index": <number>,
+  "lineCol": <array>, // note: this is named 'lineCol', NOT 'openLineCol' or 'closeLineCol'!!
+  "next": <DOM>,
+  "prev": <DOM>,
+  "parent": <DOM>,
 }
 ```
 
-#### Location
-A line and column number (both start at 1).
+## DOM Properties
+### Element Information
+#### type
+The type of element - taken from [fb55/domelementtype](https://github.com/fb55/domelementtype/blob/master/index.js)  
+Currently: [text, directive, comment, script, style, tag, cdata]  
+* Example: 'text'
 
-#### Name
+#### name
 The name given in the open tag.
+* Example: 'div'
 
-#### Attrib
-A dictionary whose members are the attributes of the DOM object.
-For each attribute `key="value"`, `attrib[key] === 'value'`.
+#### index
+The index of the '<' character for the open tag of the element.
+* Example: 6
 
-#### Open
-The string contained between the angle brackets of the opening tag.
+### Attribute Information
 
-#### Close
+#### attribs
+An associative array of the attributes for the DOM element. An example is above.  
+To get the value for an attribute, access `element.attribs['name'].value`
+
+#### attribsArr
+A normal array of the attribute names for guaranteed in-order traversal, no duplicates.
+* Example: `['div', 'p', 'a']`
+
+#### dupes
+A normal array of any duplicated attribute names.
+* Example: `['class']`
+
+### Tree Information
+
+#### children
+A list of DOM objects contained in this DOM object, guaranteed in-order.
+
+#### next
+The next sibling of this DOM element.
+
+#### prev
+The next sibling of this DOM element.
+
+#### parent
+The parent of this DOM element.
+
+### Tag Information
+
+#### open
+The string contained between `<` and `>` of the opening tag.
+* Example: 'div class="hello" id="dogs"'
+
+#### openIndex
+The index of the '<' character in the open tag of the element.
+* Example: 36
+
+#### openLineCol
+An array of the line and column that corresponds to the `openIndex`.
+* Example: [2,2]
+
+#### close
+_Note: only used if an end tag exists on the element (by checking if it is non-void)_  
 The string contained between `</` and `>` of the closing tag.
-Empty for self-closing tags.
+* Example: 'div'
 
-#### Content
-A list of DOM objects contained in this DOM object.
+#### closeIndex
+_Note: only used if an end tag exists on the element (by checking if it is non-void)_  
+The index of the '<' character in the closing tag of the element.
+* Example: 36
 
-#### Prev
-The string between the last `>` character and the opening `<` of this
-tag.
+#### closeLineCol
+_Note: only used if an end tag exists on the element (by checking if it is non-void)_  
+An array of the line and column that corresponds to the `closeIndex`.
+* Example: [2,2]
 
 ## Representing text
-Text is represented by an object with only the `location` and `context`
-properties set. `prev` gives the text as a raw string.
+Text is represented as in the example below. It uses a special 'lineCol' property instead of 
+an 'openLineCol' or 'closeLineCol' property, but the array is the same structure. 
 
 # Example input and output
 Input:
