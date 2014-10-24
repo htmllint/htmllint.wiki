@@ -1,6 +1,6 @@
-## TL;DR
+### Feature Branches and Rebase
 
-I've decided to include some example commands at the top of this tutorial, in case you are really lazy or just need a refresher:
+I've decided to include some example commands at the top of this tutorial:
 
 ```sh
 # you get an idea for a feature named nnnn (or want to work on feature XXX)
@@ -31,6 +31,7 @@ $ git checkout master
 $ git merge feature/XXX-nnnn # hopefully this does a fast forward
 # if there are merge errors, resolve them (link will be provided explaining this)
 $ git push master # push the new changes to master
+$ git log --pretty=format:"%h %s" --graph # print a pretty graph to see the git history
 ```
 
 ## Why?
