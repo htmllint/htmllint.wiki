@@ -214,7 +214,8 @@ If set, inline styles (using the `style` attribute) may not be used.
 If set, the doctype must be the first element in the file.
 
 #### doctype-html5
-If set, the doctype must specify html5.
+If set, the doctype must conform to the html5 standard.  This rule does
+not support legacy strings or obsolete permitted doctypes.
 
 #### attr-name-style (default "lowercase")
 A format specifier, or `false`. If set, attribute names must conform to
