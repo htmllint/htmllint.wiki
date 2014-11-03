@@ -1,0 +1,1 @@
+* [Options](https://github.com/htmllint/htmllint/wiki/Options)
