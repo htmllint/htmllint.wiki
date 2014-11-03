@@ -41,7 +41,15 @@ The lint function in the repl will take any number of arguments after the first 
 
 ### Inline Configurations
 
+Inline configurations work like other linters - through comments. a valid htmllint inline configuration is of the form
+```
+   <!-- htmllint [option]="[string]" preset="$[preset name]" [option]="[valid JSON]" -->
 
+   <!-- htmllint line-ending-style="false" -->
+   <!-- htmllint preset="$default" -->
+   <!-- htmllint tag-bans="['main','style']" -->
+```
+A more in-depth discussion of inline configurations and their power can be found (in the Functional Spec)[https://github.com/htmllint/htmllint/wiki/Functional-Spec#with-inline-configurations]
 
 ## Other
 For legacy purposes, refer to (https://github.com/htmllint/htmllint/wiki/Functional-Spec#options).
