@@ -94,16 +94,16 @@ $ htmllint file.html [options]
 The format of options is given below. The output will be a JSON-encoded
 version of the javascript output.
 
-## Options
+# Options
+[[Go to the options|options]]
 The set of options for htmllint is stored in a single javascript object.
 Each option is a single property of this object; it has a range of
 possible values specified below.
 If an option is ever assigned a value not in this range, an error will be
 given and the linter will halt.
-Each object has a default value, specified below.
 
-### Option input
-#### As a function argument
+# Option input
+### As a function argument
 The options argument to `lint` is an object specifying values for
 any number of options. If it is omitted or `null` then the value
 `{}` is used instead. Each option not specified will be set to its
@@ -122,7 +122,7 @@ The following presets are provided. Other presets may be defined.
 * `default`: The default values (given in the list of options below).
 * `none`: All options are set to `false`.
 
-#### With Inline Configurations
+### With Inline Configurations
 Options may be overwritten in the file being linted by using comments of
 the following form:
 
@@ -155,131 +155,13 @@ If the name is "preset", then the attribute value must be a string.
 If the value is a preset, then that preset is applied to the list of
 options using `merge`. Otherwise an error is given and linting halts.
 
-#### On the command line
+### On the command line
 Each option to `htmllint` has the form `--key value`, where `key` and
 `value` are formatted identically to the html comment form described in
 the previous section, and treated identically.
 
-### List of options
-Valid option values are listed in bullet points, or explicitly specified.
-If no values are specified, then the option is boolean and has only the
-valid values `true` and `false`. If no default is specified, the default
-value is `true`.
-
-The value `false` is valid for any option. If used, that option does not
-provide restrictions on the html input.
-
-The following values may be used for format specifiers. A format
-specifier is a requirement on the form of a string.
-* "lowercase": All letters are lowercase.
-* "underscore": Lowercase and underscore-separated.
-* "dash": Lowercase and separated by hyphens.
-* "camel": camelCase (or CamelCase).
-
-#### indent-style (default "nonmixed")
-* "tabs": Only tabs may be used for indentation.
-* "spaces": Only spaces may be used for indentation.
-* "nonmixed": Either tabs or spaces may be used, but not both
-    in the same file.
-* `false`: No restriction.
-
-#### indent-width (default 4)
-The value of this option is either `false` or a positive integer. If it
-is a number and spaces are used for indentation, then the number of spaces
-must be a multiple of that number.
-
-#### text-escape-spec-char
-If set, special characters must be escaped.
-
-#### tag-self-close
-If set, void elements must be self-closed with `/`.
-The void elements are `area`, `base`, `br`, `col`, `embed`, `hr`, `img`,
-`input`, `keygen`, `link`, `menuitem`, `meta`, `param`, `source`, `track`,
-and `wbr`.
-
-#### tag-name-lowercase
-If set, tag names must be lowercase.
-
-#### tag-bans (default `["style", "b", "i"]`)
-The value of this option is a list of strings, each of which is a tag
-name. Tags with any of the given names are disallowed.
-
-#### attr-bans
-If set, inline styles (using the `style` attribute) may not be used.
-
-#### doctype-first
-If set, the doctype must be the first element in the file.
-
-#### doctype-html5
-If set, the doctype must conform to the html5 standard.  This rule does
-not support legacy strings or obsolete permitted doctypes.
-
-#### attr-name-style (default "lowercase")
-A format specifier, or `false`. If set, attribute names must conform to
-the given format.
-
-#### attr-no-dup
-If set, the same attribute name cannot be repeated for a given tag.
-
-#### attr-no-unsafe-char
-If set, unsafe characters may not be used in attribute values.
-The unsafe characters are those whose unicode values lie in the ranges
-0000-001f, 007f-009f, 00ad, 0600-0604, 070f, 17b4, 17b5,
-200c-200f, 2028-202f, 2060-206f, feff, fff0-ffff.
-
-#### attr-quote-style (default "double")
-* "double": Attribute values must be quoted using double quotes.
-* "single": Attribute values must be quoted using single quotes.
-* "quoted": Attribute values must be quoted.
-* `false`: No restriction.
-
-#### attr-req-value
-If set, attribute values cannot be empty. This does not prevent the value
-`""`.
-
-#### id-no-dup
-If set, values for the `id` attribute may not be duplicated across
-elements.
-
-#### id-class-no-ad
-If set, the values for the `id` and `class` attributes may not
-use the word "ad".
-This rule only restricts cases of the substring "ad" surrounded by
-non-alphanumeric characters.
-
-#### id-class-style (default "underscore")
-A format specifier, or `false`. If set, `id`s and `class`es must fit the
-given format.
-
-#### img-req-alt
-If set, the `alt` property must be set for `img` tags.
-
-#### img-req-src
-If set, a source must be given for each `img` tag.
-
-#### href-style (default `false`)
-* "absolute": All `href` tags must use absolute URLs.
-* "relative": All `href` tags must use relative URLs.
-* `false`: No restriction.
-
-#### label-req-for
-If set, the `for` attribute is required for label elements.
-
-#### line-end-style (default "lf")
-Line endings must conform to the given style.
-* "lf": Unix style, ending in LF.
-* "crlf": Windows style, ending in CRLF.
-* "cr": Ending in CR.
-* `false`: No restriction.
-
-#### csslint
-If set, scan css sections using csslint.
-
-#### jslint
-If set, scan javascript sections using jslint.
-
-## Output
-### In javascript
+# Output
+### In JavaScript
 The result of `lint` is a list of objects, each of which has the
 following properties:
 * `line`: The line number on which the error starts.
