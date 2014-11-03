@@ -17,7 +17,10 @@ Please take a look at the [[user manual|htmllint-manual]]. (The manual will link
 * [[Functional Specification|functional-spec]]
 * [[Architecture|architecture]]
 * [[Parser Output|parser-output]]
-* [[Rule Design|rule-design]]
+* Options
+  * [[Options List| options]]
+  * [[Option Design|rule-design]]
+* [[How to use Knife|how-to-knife]]
 
 ## Project
 * Design and Implementation
@@ -25,16 +28,15 @@ Please take a look at the [[user manual|htmllint-manual]]. (The manual will link
  * [[Personas & User Stories|Personas-&-user-stories]]
  * [[Design Document|design-document]]
 
+
 * Team Docs
  * [[Meetings|meeting-schedule]]
  * [[Team Rules|team-rules]]
  * [[Workflow|work-flow]]
  * [[Design Decisions|decisions]]
-
-
-
-
-
+ * [[Journal of Functional Spec Review|journal-of-functional-spec-review]]
+ * [[Reading List|reading-list]]
+ * [[Tutorial: publishing to npm|tutorial:-publishing-to-npm]]
 
 ## Resources
 
