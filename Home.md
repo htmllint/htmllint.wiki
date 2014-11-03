@@ -11,6 +11,7 @@ If you are not in the course group, please disregard the project wiki pages.
 
 ## Use
 Please take a look at the [[user manual|htmllint-manual]]. (The manual will link to relevant user pages.)
+* [[Inline Configurations|inline-configurations]]
 
 ## Development
 * [[Feature Branch Tutorial|Feature-Branch-Tutorial]] (how we update master)
