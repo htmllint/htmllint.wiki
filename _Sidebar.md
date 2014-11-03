@@ -2,7 +2,7 @@
 
 ### User Docs
 * [[User Manual|htmllint-manual]]
-* [[Inline Configurations|inline-configuration]]
+* [[Inline Configurations|inline-configurations]]
 
 ### Development Docs
 * [[Feature Branch Tutorial|Feature-Branch-Tutorial]]
