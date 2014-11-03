@@ -7,7 +7,7 @@ This wiki is divided into three basic parts as a result:
  
 If you are not in the course group, please disregard the project wiki pages.
 
-**Note: if you are contributing to this wiki, please remember to update links to this page an the user manual, if applicable.**
+**Note: if you are contributing to this wiki, please remember to update links on/to this page, the sidebar, and the user manual, if applicable.**
 
 ## Use
 Please take a look at the [[user manual|htmllint-manual]]. (The manual will link to relevant user pages.)
