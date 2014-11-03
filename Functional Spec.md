@@ -123,6 +123,7 @@ The following presets are provided. Other presets may be defined.
 * `none`: All options are set to `false`.
 
 ### With Inline Configurations
+__note: this is a functional specification that is not kept up to date. please see__ [[Inline Configurations|inline-configurations]]
 Options may be overwritten in the file being linted by using comments of
 the following form:
 
