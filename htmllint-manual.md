@@ -49,7 +49,7 @@ Inline configurations work like other linters - through comments. a valid htmlli
    <!-- htmllint preset="$default" -->
    <!-- htmllint tag-bans="['main','style']" -->
 ```
-A more in-depth discussion of inline configurations and their power can be found [in the Functional Spec](https://github.com/htmllint/htmllint/wiki/Functional-Spec#with-inline-configurations)
+A more in-depth discussion of inline configurations and their power can be found [in the Functional Specification](https://github.com/htmllint/htmllint/wiki/Functional-Spec#with-inline-configurations).
 
 ## Other
 For legacy purposes, refer to (https://github.com/htmllint/htmllint/wiki/Functional-Spec#options).
