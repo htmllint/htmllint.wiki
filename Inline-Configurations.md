@@ -1,32 +1,46 @@
-### With Inline Configurations
-Options may be overwritten in the file being linted by using comments of
-the following form:
+## Using Inline Configurations with htmllint
+inline configuration is a wonderful part of the linting process that allows a user to turn on or off certain options (or pull in entire presets) at any line of their linted code.  
+inline configurations can be used to stop generating linting areas from sections of your html that you know will not conform to normal html standards.
 
-    <!-- htmllint key1="value1" key2="value2" -->
-      ...
-    <!-- /htmllint -->
+#### The Format of Inline Configurations
+Inline configurations are recognized as a hybrid comment/html element, like so:
+```
+<!-- htmllint [key]="[value]" -->
+```
+In order for an inline configuration to be recognized, it must be a comment with `<!--` and `-->` at each side __and__ have 'htmllint' at the start.  
+It must also use valid html attribute formatting. An unlimited number of attributes are allowed in an inline  configuration. Each option will be applied in order.  
+  
+There are two types of attributes allowed: [[options|options]] and [presets](https://github.com/htmllint/htmllint/tree/master/lib/envs)  
 
-If the comment brackets `<!--`, `-->` are replaced with normal
-angle brackets `<`, `>` then these comments give a valid html
-tag (aside from the unsupported tag name "htmllint").
+#### options as attributes
+To modify a single option, use that option name followed by the quoted attribute value.  
+```
+Option: tag-bans (disallow certain tags)
+Arguments: false or an array
 
-The given key-value pairs are applied sequentially, in the given order.
-Later assignments may overwrite earlier ones within the same tag without
-error.
+...
+<!-- htmllint tag-bans="false" -->   // turn off linting for this rule
+...
+<!-- htmllint tag-bans="['p','style']" -->   // catch someone using <p> or <style>
+...
+```
+The attribute name must be an option name, using `[a-zA-Z0-9]` and/or the characters `-` and `_`.  
+Attribute values are one of the following:
+* A JSON value: `["style", "b", "i"]`, or `false`.
+* A string.
+  
+#### preset as an attribute
+Sometimes, a user will want to change many options at once. By supplying a preset name mapping to a preset found at the [envs](https://github.com/htmllint/htmllint/tree/master/lib/envs) folder, the user can change all options present to the values in that preset.  
 
-Attributes must be quoted. Attribute values are one of the following:
-* A JSON value, such as `false` or `["style", "b", "i"]`.
-* A string, differing from JSON because it is not quoted.
-* The symbol `$` followed by the name of a preset. In this case, the
-  value of that option in the given preset is used.
+```
+Preset: none (turns off all linting options)
+Preset: default (turns on htmllint's default team-picked linting options)
 
-Options do not allow string arguments such as `"false"` that can be
-parsed as valid JSON, so the above types cannot overlap.
+...
+<!-- htmllint preset="$none" --> 
+...
+<!-- htmllint preset="$default" --> 
+...
+```
 
-Attribute names can be one of the following:
-* An option name.
-* The name "preset".
-
-If the name is "preset", then the attribute value must be a string.
-If the value is a preset, then that preset is applied to the list of
-options using `merge`. Otherwise an error is given and linting halts.
+You must supply the symbol `$` followed by the name of a preset.
