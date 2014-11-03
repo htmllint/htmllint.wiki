@@ -12,9 +12,11 @@ htmllint is published on npm.  (npmjs.org).  You can download our latest stable 
 The easiest way to test out htmllint is to use our REPL.  You can run it through
 `node repl` in the htmllint directory.  You can now lint HTML5 documents and snippets by calling lint('YOUR HTML HERE').  If you want to lint a file, use the Node file methods to import a file:  
 
-`>> var fs = require('fs')`<br>
-`>> var file = fs.readFileSync('path/to/file', 'utf8')`<br>
-`>> lint(file)`
+```
+>> var fs = require('fs')  
+>> var file = fs.readFileSync('path/to/file', 'utf8')  
+>> lint(file)
+```
 
 htmllint only supports utf8.
 
