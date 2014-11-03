@@ -1,9 +1,9 @@
 [[Home]]  
 
-### User
+### User Docs
 * [[User Manual|htmllint-manual]]
 
-### Development
+### Development Docs
 * [[Feature Branch Tutorial|Feature-Branch-Tutorial]]
 * [[Functional Specification|functional-spec]]
 * [[Architecture|architecture]]
@@ -13,14 +13,10 @@
   * [[Option Design|rule-design]]
 * [[How to use Knife|how-to-knife]]
 
-### Project
-* Design and Implementation
+### Project Docs
  * [[Concept]]
  * [[Personas & User Stories|Personas-&-user-stories]]
  * [[Design Document|design-document]]
-
-
-* Team Docs
  * [[Meetings|meeting-schedule]]
  * [[Team Rules|team-rules]]
  * [[Workflow|work-flow]]
