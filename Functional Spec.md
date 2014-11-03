@@ -1,6 +1,3 @@
-_This Functional Specification was reviewed on Monday, September 8. Changes are noted in <a href="https://github.com/htmllint/htmllint/wiki/Journal-of-Functional-Spec-Review" target="_blank"> this journal entry</a>._
-
-
 # User Types
 
 htmllint verifies that html files match certain specifications.
@@ -125,7 +122,7 @@ The following presets are provided. Other presets may be defined.
 * `default`: The default values (given in the list of options below).
 * `none`: All options are set to `false`.
 
-#### With comments
+#### With Inline Configurations
 Options may be overwritten in the file being linted by using comments of
 the following form:
 
