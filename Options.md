@@ -1,3 +1,19 @@
+Valid option values are listed in bullet points, or explicitly specified.
+If no values are specified, then the option is boolean and has only the
+valid values `true` and `false`. If no default is specified, the default
+value is `true`.
+
+The value `false` is valid for any option. If used, that option does not
+provide restrictions on the html input.
+
+The following values may be used for format specifiers. A format
+specifier is a requirement on the form of a string.
+* "lowercase": All letters are lowercase.
+* "underscore": Lowercase and underscore-separated.
+* "dash": Lowercase and separated by hyphens.
+* "camel": camelCase (or CamelCase).
+
+
 ## attr-bans
 
 The value of this option is a list of strings, each of which is an
