@@ -7,9 +7,10 @@ Inline configurations are recognized as a hybrid comment/html element, like so:
 ```
 <!-- htmllint [key]="[value]" -->
 ```
-In order for an inline configuration to be recognized, it must be a comment with `<!--` and `-->` at each side __and__ have 'htmllint' at the start.  
-It must also use valid html attribute formatting. An unlimited number of attributes are allowed in an inline  configuration. Each option will be applied in order.  
-  
+In order for an inline configuration to be recognized, it must be a comment with `<!--` and `-->` at each side __and__ have 'htmllint' at the start.
+
+It must also use valid html attribute formatting. An unlimited number of attributes are allowed in an inline  configuration. Each option will be applied in order. Also, inline configurations only apply to the file they are located in, they will not role over to other files.
+
 There are two types of attributes allowed: [[options|options]] and [presets](https://github.com/htmllint/htmllint/tree/master/lib/envs)  
 
 #### options as attributes
