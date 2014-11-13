@@ -63,6 +63,14 @@ If set, the doctype element must specify html5.
 * "relative": All `href` tags must use relative URLs.
 * `false`: No restriction.
 
+## html-req-lang
+
+Whether or not `html` attributes should have a `lang` attribute.
+
+Values: `true`, `false`
+
+This is considered a best practice by the [California State University: San Bernardino](http://webaccessibility.csusb.edu/guidelines/syntaxValidation.html).
+
 ## id-class-no-ad
 
 If set, the values for the `id` and `class` attributes may not
