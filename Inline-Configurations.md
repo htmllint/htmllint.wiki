@@ -15,7 +15,7 @@ Values may be quoted using either double or single quotes, or may be left withou
 
 The value can be one of three things:
 * An [[option|options]].
-* A [preset](https://github.com/htmllint/htmllint/tree/master/lib/envs), preceded by the character `$`.
+* A [preset](https://github.com/htmllint/htmllint/tree/master/lib/presets) name, preceded by the character `$`.
 * The string `$previous`.
 These are discussed in the following sections.
 
