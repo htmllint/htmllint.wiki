@@ -22,6 +22,7 @@ Please take a look at the [[user manual|htmllint-manual]]. (The manual will link
   * [[Options List| options]]
   * [[Option Design|rule-design]]
 * [[How to use Knife|how-to-knife]]
+* [[Test Plan|test-plan]]
 
 ## Project
 * Design and Implementation
