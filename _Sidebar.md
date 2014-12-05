@@ -13,6 +13,7 @@
   * [[Options List| options]]
   * [[Option Design|rule-design]]
 * [[How to use Knife|how-to-knife]]
+* [[Test Plan|Test-Plan]]
 
 ### Project Docs
  * [[Concept]]
