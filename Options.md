@@ -57,6 +57,20 @@ file.
 
 If set, the doctype element must specify html5.
 
+## fig-req-figcaption
+
+When set to `true`, checks all `<figure>` elements for a `<figcaption>`
+child and all `<figcaption>` elements for a `<figure>` parent.
+
+## focusable-tabindex-style
+
+If turned on, this rule will make sure that all focusable elements either
+have a positive `tabindex` or do not.
+
+focusable elements: a, area, button, input, img, select, textarea
+
+Reasoning: [IITAA, 10.3 and 10.4](http://www.dhs.state.il.us/IITAA/IITAAWebImplementationGuidelines.html)
+
 ## href-style
 
 * "absolute": All `href` tags must use absolute URLs.
@@ -106,11 +120,9 @@ If set, a source must be given for each `img` tag.
 
 ## indent-width
 
-(Currently unimplemented)
-
 The value of this option is either `false` or a positive integer. If it
-is a number and spaces are used for indentation, then the number of spaces
-must be a multiple of that number.
+is a number and spaces are used for indentation, then spaces used to
+indent must come in multiples of that number.
 
 ## label-req-for
 
@@ -138,6 +150,11 @@ Line endings must conform to the given style.
 If set, special characters in text and attributes (e.g. `>`) must be
 escaped.
 
+## table-req-caption
+
+When set to `true`, checks to ensure there is at least one `<caption>`
+element as a direct child of each `<table>`.
+
 ## tag-bans
 
 The value of this option is a list of strings, each of which is a tag
@@ -149,6 +166,10 @@ If set, tag names must be lowercase.
 Only the opening tag is checked; mismatches between open and close tags
 are checked by `tag-name-match`.
 
+## tag-name-match
+
+If set, tag names must match (including case).
+
 ## tag-self-close
 
 If set, void elements must be self-closed with `/`,
@@ -156,3 +177,12 @@ as defined in html4.
 The void elements are `area`, `base`, `br`, `col`, `embed`, `hr`, `img`,
 `input`, `keygen`, `link`, `menuitem`, `meta`, `param`, `source`, `track`,
 and `wbr`.
+
+## title-max-length
+
+The value is either `false` or a nonnegative integer. If nonzero, the
+length of the text in the `<title>` tag must not exceed the given value.
+
+## title-no-dup
+
+If set, the `<title>` tag must not appear twice in the head.
