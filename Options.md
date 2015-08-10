@@ -85,6 +85,14 @@ Values: `true`, `false`
 
 This is considered a best practice by the [California State University: San Bernardino](http://webaccessibility.csusb.edu/guidelines/syntaxValidation.html).
 
+## id-class-ignore-regex
+
+The value is either a string giving a regular expression or `false`. If
+set, `id`s and `class`es matching the given regular expression are ignored
+for the `id-class-style` rule. For example, excluding `{{...}}` classes
+used by Angular and other templating methods can be done with the regex
+`{{.*?}}`.
+
 ## id-class-no-ad
 
 If set, the values for the `id` and `class` attributes may not
