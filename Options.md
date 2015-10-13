@@ -8,10 +8,12 @@ provide restrictions on the html input.
 
 The following values may be used for format specifiers. A format
 specifier is a requirement on the form of a string.
+* "none": No requirement.
 * "lowercase": All letters are lowercase.
 * "underscore": Lowercase and underscore-separated.
 * "dash": Lowercase and separated by hyphens.
 * "camel": camelCase (or CamelCase).
+* "bem": The BEM (block, element, modifier) syntax.
 
 
 ## attr-bans
@@ -47,6 +49,12 @@ The unsafe characters are those whose unicode values lie in the ranges
 
 If set, attribute values cannot be empty.
 This does not disallow the value `""`.
+
+## class-style
+
+A format specifier, or `false`. If set, `class`es must fit the
+given format. If `false`, the value for `id-class-style` is used
+instead (use `'none'` to avoid matching anything).
 
 ## doctype-first
 
@@ -103,7 +111,7 @@ non-alphanumeric characters.
 ## id-class-style
 
 A format specifier, or `false`. If set, `id`s and `class`es must fit the
-given format.
+given format. May be overridden by `class-style` for `class`es.
 
 ## id-no-dup
 
