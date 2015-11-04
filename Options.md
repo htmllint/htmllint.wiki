@@ -9,11 +9,14 @@ provide restrictions on the html input.
 The following values may be used for format specifiers. A format
 specifier is a requirement on the form of a string.
 * "none": No requirement.
-* "lowercase": All letters are lowercase.
+* "lowercase": Consists of lowercase letters.
 * "underscore": Lowercase and underscore-separated.
 * "dash": Lowercase and separated by hyphens.
 * "camel": camelCase (or CamelCase).
 * "bem": The BEM (block, element, modifier) syntax.
+Digits may be used instead of letters after the initial letter in a word
+for the above formats. See `lib/knife/get_format_test.js` for the actual
+regex expressions used in testing.
 
 
 ## attr-bans
