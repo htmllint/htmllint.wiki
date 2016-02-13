@@ -22,11 +22,16 @@ regex expressions used in testing.
 
 ## attr-bans
 
+Default: `['align', 'background', 'bgcolor', 'border', 'frameborder',
+'longdesc', 'marginwidth', 'marginheight', 'scrolling', 'style', 'width']`
+
 The value of this option is a list of strings, each of which is an
 attribute name.
 Attributes with any of the given names are disallowed.
 
 ## attr-name-style
+
+Default: "lowercase"
 
 A format specifier, or `false`. If set, attribute names must conform to
 the given format.
@@ -44,6 +49,8 @@ The unsafe characters are those whose unicode values lie in the ranges
 
 ## attr-quote-style
 
+Default: "double"
+
 * "double": Attribute values must be quoted using double quotes.
 * "single": Attribute values must be quoted using single quotes.
 * "quoted": Attribute values must be quoted.
@@ -56,16 +63,22 @@ This does not disallow the value `""`.
 
 ## class-style
 
+Default: `false`
+
 A format specifier, or `false`. If set, `class`es must fit the
 given format. If `false`, the value for `id-class-style` is used
 instead (use `'none'` to avoid matching anything).
 
 ## doctype-first
 
+Default: `false`
+
 If set, the doctype (`<!DOCTYPE ... >`) must be the first element in the
 file.
 
 ## doctype-html5
+
+Default: `false`
 
 If set, the doctype element must specify html5.
 
@@ -85,6 +98,8 @@ Reasoning: [IITAA, 10.3 and 10.4](http://www.dhs.state.il.us/IITAA/IITAAWebImple
 
 ## href-style
 
+Default: `false`
+
 * "absolute": All `href` tags must use absolute URLs.
 * "relative": All `href` tags must use relative URLs.
 * `false`: No restriction.
@@ -98,6 +113,8 @@ Values: `true`, `false`
 This is considered a best practice by the [California State University: San Bernardino](http://webaccessibility.csusb.edu/guidelines/syntaxValidation.html).
 
 ## id-class-ignore-regex
+
+Default: `false`
 
 The value is either a string giving a regular expression or `false`. If
 set, `id`s and `class`es matching the given regular expression are ignored
@@ -113,6 +130,8 @@ This rule only restricts cases of the substring "ad" surrounded by
 non-alphanumeric characters.
 
 ## id-class-style
+
+Default: "underscore"
 
 A format specifier, or `false`. If set, `id`s and `class`es must fit the
 given format. May be overridden by `class-style` for `class`es.
@@ -132,6 +151,8 @@ If set, a source must be given for each `img` tag.
 
 ## indent-style
 
+Default: "nonmixed"
+
 * "tabs": Only tabs may be used for indentation.
 * "spaces": Only spaces may be used for indentation.
 * "nonmixed": Either tabs or spaces may be used, but not both
@@ -139,6 +160,8 @@ If set, a source must be given for each `img` tag.
 * `false`: No restriction.
 
 ## indent-width
+
+Default: 4
 
 The value of this option is either `false` or a positive integer. If it
 is a number and spaces are used for indentation, then spaces used to
@@ -159,6 +182,8 @@ to an input by clicking on the label
 
 ## line-end-style
 
+Default: "lf"
+
 Line endings must conform to the given style.
 * "lf": Unix style, ending in LF.
 * "crlf": Windows style, ending in CRLF.
@@ -177,6 +202,8 @@ element as a direct child of each `<table>`.
 
 ## tag-bans
 
+Default: `['style', 'b', 'i']`
+
 The value of this option is a list of strings, each of which is a tag
 name. Tags with any of the given names are disallowed.
 
@@ -192,6 +219,8 @@ If set, tag names must match (including case).
 
 ## tag-self-close
 
+Default: `false`
+
 If set, void elements must be self-closed with `/`,
 as defined in html4.
 The void elements are `area`, `base`, `br`, `col`, `embed`, `hr`, `img`,
@@ -199,6 +228,8 @@ The void elements are `area`, `base`, `br`, `col`, `embed`, `hr`, `img`,
 and `wbr`.
 
 ## title-max-length
+
+Default: 60
 
 The value is either `false` or a nonnegative integer. If nonzero, the
 length of the text in the `<title>` tag must not exceed the given value.
