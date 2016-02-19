@@ -29,6 +29,16 @@ The value of this option is a list of strings, each of which is an
 attribute name.
 Attributes with any of the given names are disallowed.
 
+## attr-name-ignore-regex
+
+Default: `false`
+
+The value is either a string giving a regular expression or `false`. If
+set, `attr`s with names matching the given regular expression are ignored
+for the `attr-name-style` rule. For example, excluding `{{...}}` names
+used by Angular and other templating methods can be done with the regex
+`{{.*?}}`.
+
 ## attr-name-style
 
 Default: "lowercase"
