@@ -106,6 +106,10 @@ focusable elements: a, area, button, input, img, select, textarea
 
 Reasoning: [IITAA, 10.3 and 10.4](http://www.dhs.state.il.us/IITAA/IITAAWebImplementationGuidelines.html)
 
+## head-req-title
+
+If set, any `head` tag in the page must contain a `title` tag.
+
 ## href-style
 
 Default: `false`
