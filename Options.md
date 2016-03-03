@@ -241,7 +241,7 @@ The void elements are `area`, `base`, `br`, `col`, `embed`, `hr`, `img`,
 `input`, `keygen`, `link`, `menuitem`, `meta`, `param`, `source`, `track`,
 and `wbr`.
 
-## title-max-length
+## title-max-len
 
 Default: 60
 
