@@ -108,7 +108,7 @@ Reasoning: [IITAA, 10.3 and 10.4](http://www.dhs.state.il.us/IITAA/IITAAWebImple
 
 ## head-req-title
 
-If set, any `head` tag in the page must contain a `title` tag.
+If set, any `head` tag in the page must contain a non-empty `title` tag.
 
 ## href-style
 
@@ -203,6 +203,22 @@ Line endings must conform to the given style.
 * "crlf": Windows style, ending in CRLF.
 * "cr": Ending in CR.
 * `false`: No restriction.
+
+## line-max-len
+
+Default: `false`
+
+The value of this option is either `false` or a positive integer. If it
+is a number, the length of each line must not exceed that number.
+
+## line-max-len-ignore-regex
+
+Default: `false`
+
+The value is either a string giving a regular expression or `false`. If
+set, lines with names matching the given regular expression are ignored
+for the `line-length` rule. For example, lines with long `href` attributes
+can be excluded with regex `href`.
 
 ## spec-char-escape
 
