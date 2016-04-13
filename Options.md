@@ -157,7 +157,10 @@ elements.
 
 ## img-req-alt
 
-If set, the `alt` property must be set for `img` tags.
+* `true`: Each `img` tag must have a non-empty `alt` property.
+* "allownull": Each `img` tag must have an `alt` property with a value,
+    but value may be null (equal to `""`).
+* `false`: No restriction.
 
 ## img-req-src
 
