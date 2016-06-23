@@ -14,10 +14,11 @@ specifier is a requirement on the form of a string.
 * "dash": Lowercase and separated by hyphens.
 * "camel": camelCase (or CamelCase).
 * "bem": The BEM (block, element, modifier) syntax.
+* An arbitrary Javascript RegExp object.
 
-Digits may be used instead of letters after the initial letter in a word
-for the above formats. See `lib/knife/get_format_test.js` for the actual
-regex expressions used in testing.
+Each of the named formats allows digits to be used in addition to letters
+after the first letter in each word. See `lib/knife/get_format_test.js`
+for the actual regular expressions attached to these options.
 
 
 ## attr-bans
