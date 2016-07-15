@@ -1,47 +1,57 @@
-# Welcome to the htmllint wiki!
-htmllint is currently a project for a Software Engineering course at the University of North Carolina. The code is likely to change often.  
-This wiki is divided into three basic parts as a result: 
-* Use
-* Development
-* Project (specific documents required by the course) 
- 
-If you are not in the course group, please disregard the project wiki pages.
+# The htmllint User Manual
+Welcome to the user manual. This page serves as a reference point for a user.  
+If you haven't yet, take a look at the [ReadMe](https://github.com/htmllint/htmllint).
+## So You Want to Lint some HTML?
 
-**Note: if you are contributing to this wiki, please remember to update links on/to this page, the sidebar, and the user manual, if applicable.**
+htmllint is a linting tool for HTML5.  It statically checks your documents for common errors so that you can identify problems in your code.
 
-## Use
-Please take a look at the [[user manual|htmllint-manual]]. (The manual will link to relevant user pages.)
-* [[Inline Configurations|inline-configurations]]
+htmllint is built on Node.js.  You'll need to go here http://nodejs.org/ and install it to run htmllint.
 
-## Development
-* [[Feature Branch Tutorial|Feature-Branch-Tutorial]] (how we update master)
-* [[Functional Specification|functional-spec]]
-* [[Architecture|architecture]]
-* [[Parser Output|parser-output]]
-* Options
-  * [[Options List| options]]
-  * [[Option Design|rule-design]]
-* [[How to use Knife|how-to-knife]]
-* [[Test Plan|test-plan]]
+htmllint is published on npm.  (npmjs.org).  You can download our latest stable release by running `npm install htmllint`.  NPM is distributed with Node.js, so you should be able to do this without extra work once Node.js is installed.
 
-## Project
-* Design and Implementation
- * [[Concept]]
- * [[Personas & User Stories|Personas-&-user-stories]]
- * [[Design Document|design-document]]
+The easiest way to test out htmllint is to use our REPL.  You can run it through
+`node repl` in the htmllint directory.  You can now lint HTML5 documents and snippets by calling lint('YOUR HTML HERE').  If you want to lint a file, use the Node file methods to import a file:  
 
+```
+>> var fs = require('fs')  
+>> var file = fs.readFileSync('path/to/file', 'utf8')  
+>> lint(file)
+```
 
-* Team Docs
- * [[Meetings|meeting-schedule]]
- * [[Team Rules|team-rules]]
- * [[Workflow|work-flow]]
- * [[Design Decisions|decisions]]
- * [[Journal of Functional Spec Review|journal-of-functional-spec-review]]
- * [[Reading List|reading-list]]
- * [[Tutorial: publishing to npm|tutorial:-publishing-to-npm]]
+htmllint only supports utf8 for now and the foreseeable future.
 
-## Resources
+## Scaling up!
 
-* <a href=https://htmllint.github.io/ target="_blank">Website</a> - Introduction to Project
-* <a href=https://groups.google.com/forum/#!forum/htmllint target="_blank">htmllint Google Group</a> - Core Team Discussions
-* <a href=https://https://waffle.io/htmllint/htmllint target="_blank">Waffle.io</a> - Task Allocation Interface (integrates with github issues)
+Let's say you want to lint a large number of files consistently, say, every time you make a change to a webpage you're developing.  You should use a task runner!  We support Grunt.  (gruntjs.org)  Install our Grunt plugin by running
+
+`npm install grunt-htmllint --save-dev`
+
+Go here to learn what to do next (https://www.npmjs.org/package/grunt-htmllint).
+
+If task runners aren't your thing, you can install a CLI interface by running
+`npm install htmllint-cli`.  As of this version, it is not ready for production.
+
+## Configuring
+
+htmllint is not jslint.  This means the user has control of his linting experience.  There are two parts to the configuration experience - the global options object and the local inline configurations.
+
+### Global Options
+
+The lint function in the repl will take any number of arguments after the first - these will be loaded as properties into an options object, so they can be in the form of objects or strings.  [[Take a look at the list of options and their valid values|Options]].
+
+### Inline Configurations
+
+Inline configurations work like other linters - through comments. a valid htmllint inline configuration is of the form
+```
+   <!-- htmllint [option]="[string]" preset="$[preset name]" [option]="[valid JSON]" -->
+
+   <!-- htmllint line-ending-style="false" -->
+   <!-- htmllint preset="$default" -->
+   <!-- htmllint tag-bans="['main','style']" -->
+```
+A more in-depth discussion of inline configurations and their power can be found at [[Inline Configurations|inline-configurations]].
+
+## Other
+For legacy purposes, refer to (https://github.com/htmllint/htmllint/wiki/Functional-Spec#options).
+
+For questions, please reference our [[FAQ|faq]].

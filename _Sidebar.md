@@ -1,7 +1,6 @@
 [[Home]]  
 
 ### User Docs
-* [[User Manual|htmllint-manual]]
 * [[Inline Configurations|inline-configurations]]
 
 ### Development Docs
