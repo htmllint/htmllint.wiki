@@ -27,7 +27,8 @@ system. Together they test for every possible scenario htmllint could
 encounter. Just kidding.
 
 #### functional: Per-rule tests
-Each rule (not option) has a corresponding test in this folder.
+Each rule ([[not option|rules-versus-options]]) has a corresponding test
+in this folder.
 Each test exports a list of objects of the following form:
 ```javascript
 module.exports = [

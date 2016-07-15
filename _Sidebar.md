@@ -7,6 +7,7 @@
 ### Development Docs
 * [[Functional Specification|functional-spec]]
 * [[Architecture|architecture]]
+* [[Rules versus Options|rules-versus-options]]
 * [[Parser Output|parser-output]]
 * [[Rule Design|rule-design]]
 * [[The Knife|how-to-knife]] (Utilities)
