@@ -1,18 +1,17 @@
 [[Home]]  
 
 ### User Docs
-* [[Inline Configurations|inline-configurations]]
+* [[Options List|options]]
+* [[Inline Configuration|inline-configurations]]
 
 ### Development Docs
-* [[Feature Branch Tutorial|Feature-Branch-Tutorial]]
 * [[Functional Specification|functional-spec]]
 * [[Architecture|architecture]]
 * [[Parser Output|parser-output]]
-* Options
-  * [[Options List| options]]
-  * [[Option Design|rule-design]]
+* [[Rule Design|rule-design]]
 * [[How to use Knife|how-to-knife]]
 * [[Test Plan|Test-Plan]]
+* [[Feature Branch Tutorial|Feature-Branch-Tutorial]]
 
 ### Project Docs
  * [[Concept]]
