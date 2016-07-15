@@ -50,8 +50,3 @@ Inline configurations work like other linters - through comments. a valid htmlli
    <!-- htmllint tag-bans="['main','style']" -->
 ```
 A more in-depth discussion of inline configurations and their power can be found at [[Inline Configurations|inline-configurations]].
-
-## Other
-For legacy purposes, refer to (https://github.com/htmllint/htmllint/wiki/Functional-Spec#options).
-
-For questions, please reference our [[FAQ|faq]].
