@@ -1,4 +1,4 @@
-[[Home]]  
+[[Home]] (User manual)
 
 ### User Docs
 * [[Options List|options]]
@@ -9,9 +9,9 @@
 * [[Architecture|architecture]]
 * [[Parser Output|parser-output]]
 * [[Rule Design|rule-design]]
-* [[How to use Knife|how-to-knife]]
-* [[Test Plan|Test-Plan]]
-* [[Feature Branch Tutorial|Feature-Branch-Tutorial]]
+* [[The Knife|how-to-knife]] (Utilities)
+* [[Testing|test-plan]]
+* [[Feature Branch Tutorial|feature-branch-tutorial]]
 
 ### Resources
 * <a href=https://htmllint.github.io/ target="_blank">Website</a>
