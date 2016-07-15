@@ -1,5 +1,4 @@
-<img src="https://docs.google.com/drawings/d/1ts1scZKStyA-cybkwlKxXLf_4Q9XhRmw4dzRRvhjG1E/pub?w=1398&h=714">
-<a href="https://docs.google.com/drawings/d/1ts1scZKStyA-cybkwlKxXLf_4Q9XhRmw4dzRRvhjG1E/pub?w=1398&h=714" target="_blank">Download this image (larger)</a>
+[[architecture.png|A diagram of htmllint's architecture]]
 
 The core of htmllint is a big function (`lint` from `lib/linter.js`) that
 takes an HTML page and any number of options objects and returns a list of
