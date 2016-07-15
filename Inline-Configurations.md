@@ -1,26 +1,47 @@
-## Using Inline Configurations with htmllint
-inline configuration is a wonderful part of the linting process that allows a user to turn on or off certain options (or pull in entire presets) at any line of their linted code.
-inline configurations can be used to stop generating linting areas from sections of your html that you know will not conform to normal html standards.
+## Inline Configuration in htmllint
+Sometimes it is necessary to use different option values for different
+parts of an html document. Maybe there is an unavoidable break in style
+at some point, or two different teams wrote different sections of the
+document, or part of the page is written in an html-like language like svg
+that has different linting standards.
+Inline configurations allow a user to turn on or off certain options (or
+pull in entire presets) at any line while linting.
 
 #### The Format of Inline Configurations
-Inline configurations are recognized as a hybrid comment/html element, like so:
+Inline configurations are html comments, but are formatted like
+self-closing html tags:
 ```
 <!-- htmllint [key]="[value]" -->
 ```
-In order for an inline configuration to be recognized, it must be a comment with `<!--` and `-->` at each side __and__ have 'htmllint' at the start.
+In order for an inline configuration to be recognized, it must be an html
+comment enclosed with `<!--` and `-->` __and__ begin with the keyword
+'htmllint'.
 
-It must also use valid html attribute formatting. An unlimited number of attributes are allowed in an inline  configuration. Each option will be applied in order. Also, inline configurations only apply to the file they are located in, they will not role over to other files.
+Configurations must also use valid html attribute formatting. An unlimited
+number of attributes are allowed in an inline configuration; each option
+will be applied in order. Inline configurations only apply to the file
+they are located in, and will not roll over to other files.
 
-Values may be quoted using either double or single quotes, or may be left without quotes if they contain no spaces. In any case, we will refer to the string ignoring surrounding quotes as the "value" to be assigned to the option.
+Values may be quoted using either double or single quotes, or may be left
+without quotes if they contain no spaces. In any case, we will refer to
+the string, ignoring surrounding quotes, as the "value" to be assigned to
+the option.
 
-The value can be one of three things:
-* An [[option|options]].
-* A [preset](https://github.com/htmllint/htmllint/tree/master/lib/presets) name, preceded by the character `$`.
+When setting an [[option|options]], the value can be one of three things:
+* A value for the option, encoded in pretty-much-JSON.
+* A [preset](https://github.com/htmllint/htmllint/tree/master/lib/presets)
+  name, preceded by the character `$`.
 * The string `$previous`.
+
+Additionally, we allow
+* The name "preset" and a value giving the name of a preset.
+
 These are discussed in the following sections.
 
-#### Options
-To modify a single option, use that option name followed by the quoted attribute value.
+#### Option value
+To modify a single option, use an attribute with that option's name
+and the value you wish to assign to it.
+
 ```
 Option: tag-bans (disallow certain tags)
 Arguments: false or an array
@@ -31,13 +52,52 @@ Arguments: false or an array
 <!-- htmllint tag-bans="['p','style']" -->   // catch someone using <p> or <style>
 ...
 ```
-The attribute name must be an option name, using `[a-zA-Z0-9]` and/or the characters `-` and `_`.
-The attribute value must be a JSON object (for instance `["style", "b", "i"]`, or `false`), with some exceptions.
-First, single quotes are allowed and will be replaced with double quotes.
-Next, if the value is a string (such as `"crlf"`), it does not need to be quoted.
+
+The attribute name must be an existing option name, using `[a-zA-Z0-9]`
+and/or the characters `-` and `_` (which are treated interchangeably).
+The attribute value must be a JSON object
+(for instance `["style", "b", "i"]`, or `false`), with two exceptions:
+single quotes are allowed and will be treated like double quotes, and
+string values (such as `"crlf"`), do not need to be quoted.
+
+#### Preset name
+Instead of supplying a value directly, the user may give the name of a
+preset preceded by `$`. This causes that preset's value for the option to
+be used.
+
+#### `$previous`
+Each option's previous value (if any) is stored, and may be recalled using
+the special preset-like name `$previous`. This is useful if an option
+should be temporarily disabled or changed, since the value it was at
+before being changed is not always easy to determine.
+
+```
+Option: tag-bans (disallow certain tags)
+Arguments: false or an array
+
+...
+<!-- htmllint tag-bans="false" -->   // turn off linting for this rule
+...
+<!-- htmllint tag-bans="$previous" -->   // go back to previous value
+...
+```
+
+As a one-level undo, this option is inherently quite limited. Our team
+discussed the possibility of a heirarchical undo, and we believe that the
+feature would be very rarely needed and difficult to use correctly. In
+particular, a group of people working on a large html document would need
+to be aware of all of the option resets in the document to ensure that
+two do not overlap (thus causing unexpected behavior when the settings
+and resettings are mismatched). The `$previous` feature is intended only
+for small sections when there is not very much space between an option
+value and the reversion.
 
 #### Presets
-Sometimes, a user will want to change many options at once. By supplying a preset name mapping to a preset found at the [envs](https://github.com/htmllint/htmllint/tree/master/lib/envs) folder, the user can change all options present to the values in that preset.
+Sometimes, a user will want to change many options at once.
+Supplying the name "preset", along with the name of a preset found in the
+[envs](https://github.com/htmllint/htmllint/tree/master/lib/envs) folder,
+changes every option to the value specified by that preset (provided the
+preset specifies a value for that option).
 
 ```
 Preset: none (turns off all linting options)
@@ -49,8 +109,3 @@ Preset: default (turns on htmllint's default team-picked linting options)
 <!-- htmllint preset="$default" -->
 ...
 ```
-
-You must supply the symbol `$` followed by the name of a preset.
-
-#### `$previous`
-An option may be given the value `$previous` to reset its value to the value it had before the last time it was changed. Only a single value is kept, so there is no way to restore an option's value after multiple updates to that option.
