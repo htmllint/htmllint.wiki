@@ -248,6 +248,12 @@ Default: `['style', 'b', 'i']`
 The value of this option is a list of strings, each of which is a tag
 name. Tags with any of the given names are disallowed.
 
+## tag-close
+
+If set, tags must be closed. Because htmlparser2 does not match tags
+case-insensitively, tags whose closing tag has a different case than the
+opening tag may be detected by this option rather than `tag-name-match`.
+
 ## tag-name-lowercase
 
 If set, tag names must be lowercase.
