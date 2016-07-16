@@ -88,8 +88,11 @@ If set, the same class name cannot be repeated within a `class` attribute.
 
 Default: `false`
 
-If set, the doctype (`<!DOCTYPE ... >`) must be the first element in the
-file.
+* `true`: The doctype (`<!DOCTYPE ... >`) must be the first element in the
+    file, excluding comments and whitespace.
+* "smart": If a `head` tag is present in the document, then the doctype
+    must come first.
+* `false`: No restriction.
 
 ## doctype-html5
 
