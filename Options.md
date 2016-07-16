@@ -192,6 +192,15 @@ The value of this option is either `false` or a positive integer. If it
 is a number and spaces are used for indentation, then spaces used to
 indent must come in multiples of that number.
 
+## indent-width-cont
+
+Default: `false`
+
+If set, ignore `indent-width` for lines whose first non-whitespace
+character is not `<`. This is known as continuation indent because it
+enables the user to continue tags onto multiple lines while aligning the
+attribute names.
+
 ## label-req-for
 
 Including a `for` attribute on label tags has the following benefits:
