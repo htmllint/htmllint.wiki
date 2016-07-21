@@ -1,79 +1,77 @@
-There are three ways to use htmllint: using javascript, using a grunt
-task, and using the command line.
+There are three ways to use htmllint: directly from javascript, with a
+grunt task, or from the command line.
 
-In all cases, a general form will be followed:
+In each case, htmllint does two things:
 
-1. User will select the options.
-2. Based on which mode of connection the user chooses (Grunt, JavaScript, Command Line), the user will follow the subheadings below.
+* Accept options from the user
+* Output errors in a readable format.
 
-## Javascript
+Although the methods of passing in options are different, you can always
+place [[Inline Configurations|inline-configurations]] in an html file to
+change the options for that file.
+
+
+# Javascript
 After loading the htmllint npm module, you can simply call it:
 
-```javascript
+```js
 var htmllint = require('htmllint');
 
-// uses a default, global linter instance
+// Uses a default, global Linter instance.
 var output = htmllint(html, opts);
-// this is also functionally equivalent
+
+// Equivalently, with a new instance.
 var myLinter = new htmllint.Linter();
 var output = myLinter.lint(html, opts);
 ```
 
-whose arguments are the html file to be linted (a string) and an option
-object (see below). The result is a list of errors; an exact definition
-is given below in the results section.
+The arguments are
+* `html`, the html markup to be linted (a string)
+* An option object whose keys are option names and whose values are their
+  desired values.
 
-### Output
-The result of `lint` is a list of objects, each of which has the
+The result is a promise. To see its value, use
+```js
+output.then(function(out) { console.log(out); });
+```
+or assign it to a variable similarly.
+
+The obtained output is a list of errors. Each error is an object with the
 following properties:
 * `line`: The line number on which the error starts.
 * `column`: The column number on which the error starts.
-* `msg`: An error message.
-* `errcode`: An error code. Error codes will be enumerated and defined
-  outside this spec.
+* `code`: An error code.
+* `data`: Additional information for the error code.
+* `rule`: The rule that generated the error.
 
 
-## Grunt Task
-The grunt task should follow the javascript mode of use closely. The 
-configuration for the grunt task should be as follows:
-
+# Grunt ([grunt-htmllint](https://github.com/htmllint/grunt-htmllint))
+The input to a grunt task is similar to the javascript input, but it is
+built with files, rather than raw html, in mind:
 ```js
 {
   src: ['any file globs here'],
   options: {
-    // this object should be the same as the `opts` argument to 
+    // this object should be the same as the `opts` argument to
     // the htmllint function
   }
 }
 ```
 
-### Output
-The result of the `htmllint` grunt task should be the same as the 
-command line output (excluding the output that `grunt` gives out of
-course).
+The result of the `htmllint` grunt task should be the same as the command
+line output (excluding the output that `grunt` gives out of course).
 
-## Command line
-Run the script provided by htmllint-cli using
 
+# Command line ([htmllint-cli](https://github.com/htmllint/htmllint-cli))
+Run htmllint on a file using
 ```sh
 $ npm install -g htmllint-cli
 $ htmllint file.html [options]
 ```
 
-The format of options is given below. The output will be a JSON-encoded
-version of the javascript output.
-
-### Options
 Each option to `htmllint` has the form `--key value`, where `key` and
-`value` are formatted identically to the html comment form described in
-the previous section, and treated identically.
+`value` are formatted as in inline configuration (that is, key is an option
+name and value is a mostly-JSON encoding of its value).
 
-### Output
-The `htmllint` command should output one line per issue raised by 
-the linter, where each line is of the format:
-
-```handlebars
-{{! this line is a valid handlebars template where the data
-object is an issue emitted from the linter }}
-({{line}}, {{column}}): {{msg}}
-```
+The `htmllint` command outputs one line per issue raised by the linter, with
+a line, column, and error message.
