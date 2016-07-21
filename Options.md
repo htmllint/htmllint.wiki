@@ -102,15 +102,18 @@ If set, the doctype element must specify html5.
 
 ## fig-req-figcaption
 
-When set to `true`, checks all `<figure>` elements for a `<figcaption>`
-child and all `<figcaption>` elements for a `<figure>` parent.
+Default: `false`
+
+If set, each `figure` tab must contain a `figcaption` child and each
+`figcaption` tag's parent must be a `figure`.
 
 ## focusable-tabindex-style
 
-If turned on, this rule will make sure that all focusable elements either
-have a positive `tabindex` or do not.
+Default: `false`
 
-focusable elements: a, area, button, input, img, select, textarea
+If set, all focusable elements
+(`a`, `area`, `button`, `input`, `img`, `select`, `textarea`)
+must have a positive `tabindex` attribute, if any.
 
 Reasoning: [IITAA, 10.3 and 10.4](http://www.dhs.state.il.us/IITAA/IITAAWebImplementationGuidelines.html)
 
@@ -128,9 +131,9 @@ Default: `false`
 
 ## html-req-lang
 
-Whether or not `html` attributes should have a `lang` attribute.
+Default: `false`
 
-Values: `true`, `false`
+If set, each `html` tag must have a `lang` attribute.
 
 This is considered a best practice by the [California State University: San Bernardino](http://webaccessibility.csusb.edu/guidelines/syntaxValidation.html).
 
@@ -203,16 +206,12 @@ attribute names.
 
 ## label-req-for
 
-Including a `for` attribute on label tags has the following benefits:
+If set, each `label` tab must have a `for` attribute.
+This practice helps screen readers, and improves form element selection
+by allowing the user to focus an input by clicking on the label.
 
-* improves accessibility by helping out screen readers
-* improves form element selection by allowing the user to give focus
-to an input by clicking on the label
-
-### Further Reading
-
-* [MDN: label element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label)
-* [MDN: How to structure an HTML form](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Forms/How_to_structure_an_HTML_form)
+See [MDN: label element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label)
+and [MDN: How to structure an HTML form](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Forms/How_to_structure_an_HTML_form).
 
 ## line-end-style
 
@@ -247,8 +246,9 @@ escaped.
 
 ## table-req-caption
 
-When set to `true`, checks to ensure there is at least one `<caption>`
-element as a direct child of each `<table>`.
+Default: `false`
+
+If set, each `table` must contain at least one `caption` tag.
 
 ## tag-bans
 
@@ -277,8 +277,7 @@ If set, tag names must match (including case).
 
 Default: `false`
 
-If set, void elements must be self-closed with `/`,
-as defined in html4.
+If set, void elements must be self-closed with `/`, as defined in html4.
 The void elements are `area`, `base`, `br`, `col`, `embed`, `hr`, `img`,
 `input`, `keygen`, `link`, `menuitem`, `meta`, `param`, `source`, `track`,
 and `wbr`.
