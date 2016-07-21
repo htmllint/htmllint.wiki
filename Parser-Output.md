@@ -1,3 +1,10 @@
+htmllint uses [htmlparser2](https://github.com/fb55/htmlparser2/) to parse
+its input. Because we need more information than the parser returns by
+default, htmllint calls the parser with a modified version of
+[DomHandler](https://github.com/fb55/domhandler), the class that uses
+htmlparser2 events to build a DOM structure. A specification for the
+output of our modified parser follows.
+
 The parser for htmllint should accept a string and output an array of
 structures (DOM objects) of the following form:
 
