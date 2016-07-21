@@ -1,11 +1,11 @@
 [[Home]] (User manual)
 
 ### User Docs
+* [[Running htmllint|running]]
 * [[Options List|options]]
 * [[Inline Configuration|inline-configurations]]
 
 ### Development Docs
-* [[Functional Specification|functional-spec]]
 * [[Architecture|architecture]]
 * [[Rules versus Options|rules-versus-options]]
 * [[Parser Output|parser-output]]
@@ -13,6 +13,7 @@
 * [[The Knife|how-to-knife]] (Utilities)
 * [[Testing|test-plan]]
 * [[Feature Branch Tutorial|feature-branch-tutorial]]
+* [[Goals|goals]] (Old)
 
 ### Resources
 * <a href=https://htmllint.github.io/ target="_blank">Website</a>
