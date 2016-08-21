@@ -277,7 +277,10 @@ If set, tag names must match (including case).
 
 Default: `false`
 
-If set, void elements must be self-closed with `/`, as defined in html4.
+* "always": Void elements must be self-closed with `/` (html4 style).
+* "never": Void elements must not be self-closed with `/` (html5 style).
+* `false`: No restriction.
+
 The void elements are `area`, `base`, `br`, `col`, `embed`, `hr`, `img`,
 `input`, `keygen`, `link`, `menuitem`, `meta`, `param`, `source`, `track`,
 and `wbr`.
