@@ -80,6 +80,12 @@ A format specifier, or `false`. If set, `class`es must fit the
 given format. If `false`, the value for `id-class-style` is used
 instead (use `'none'` to avoid matching anything).
 
+Note that there is no symmetric `id-style` option. This maintains
+compatibility with older versions of htmllint and allows a user to set
+both `id` and `class` styles with a single option in the common case
+that they are the same. To use different styles, set the `class` style
+with `class-style` and the `id` style with `id-class-style`.
+
 ## class-no-dup
 
 If set, the same class name cannot be repeated within a `class` attribute.
