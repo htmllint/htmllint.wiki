@@ -6,9 +6,10 @@ aware of it in order to avoid confusion while discussing changes to the
 rules or options.
 
 Options are the things that users can set. They are listed on
-[[this page|options]] and each control a specific aspect of htmllint's
-behavior. Some options, like `id-class-style`, but the goal in creating
-options is to be as logically coherent to the user as possible.
+[[this page|options]] and each controls a specific aspect of htmllint's
+behavior. Some options, like `id-class-style`, apply to more than one kind
+of object, but the goal in creating options is to be as logically coherent
+to the user as possible.
 
 Rules are the scripts located in `lib/rules`. Typically each deals with a
 specific type of element, as indicated by its `on` and `filter` attributes
