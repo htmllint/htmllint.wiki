@@ -67,10 +67,17 @@ Default: "double"
 * "quoted": Attribute values must be quoted.
 * `false`: No restriction.
 
+Applies only to attributes with values (including the empty quoted values
+`''` and `""`). To catch attributes with no values, use `attr-req-value`.
+
 ## attr-req-value
 
 If set, attribute values cannot be empty.
 This does not disallow the value `""`.
+
+Boolean attributes such as `hidden` and `checked` do not require values,
+but no attribute may have an equals sign but no value after it, like
+`<div class=></div>`, as this is invalid html.
 
 ## class-style
 
