@@ -283,6 +283,13 @@ If set, tags must be closed. Because htmlparser2 does not match tags
 case-insensitively, tags whose closing tag has a different case than the
 opening tag may be detected by this option rather than `tag-name-match`.
 
+## tag-limit-top-level
+
+Default: `false`
+
+If set, only `<head>` and `<body>` elements may be direct children of the
+`<html>` tag.
+
 ## tag-name-lowercase
 
 If set, tag names must be lowercase.
