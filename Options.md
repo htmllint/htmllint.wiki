@@ -47,6 +47,16 @@ Default: "lowercase"
 A format specifier, or `false`. If set, attribute names must conform to
 the given format.
 
+## attr-new-line
+
+Default: `false`
+
+A non-negative integer, or "+0". If set, no more than this number of
+attributes may be on the same row.
+A value of 0 applies only to the first row, restricting subsequent rows
+to one element, and a value of "+0" is the same but allows an attribute
+to be on the first row if there is only one attribute.
+
 ## attr-no-dup
 
 If set, the same attribute name cannot be repeated within a single tag.
@@ -86,11 +96,15 @@ Boolean attributes such as `hidden` and `checked` do not require values,
 but no attribute may have an equals sign but no value after it, like
 `<div class=></div>`, as this is invalid html.
 
+## class-no-dup
+
+If set, the same class name cannot be repeated within a `class` attribute.
+
 ## class-style
 
 Default: `false`
 
-A format specifier, or `false`. If set, `class`es must fit the
+A format specifier, "none", or `false`. If set, `class`es must fit the
 given format. If `false`, the value for `id-class-style` is used
 instead (use `'none'` to avoid matching anything).
 
@@ -100,16 +114,12 @@ both `id` and `class` styles with a single option in the common case
 that they are the same. To use different styles, set the `class` style
 with `class-style` and the `id` style with `id-class-style`.
 
-## class-no-dup
-
-If set, the same class name cannot be repeated within a `class` attribute.
-
 ## doctype-first
 
 Default: `false`
 
-* `true`: The doctype (`<!DOCTYPE ... >`) must be the first element in the
-    file, excluding comments and whitespace.
+* `true`: The doctype (`<!DOCTYPE ... >`) must be the first element in
+    the file, excluding comments and whitespace.
 * "smart": If a `head` tag is present in the document, then the doctype
     must come first.
 * `false`: No restriction.
@@ -141,6 +151,12 @@ Reasoning: [IITAA, 10.3 and 10.4](http://www.dhs.state.il.us/IITAA/IITAAWebImple
 
 If set, any `head` tag in the page must contain a non-empty `title` tag.
 
+## head-valid-content-model
+
+If set, the content-model of the HEAD element will be enforced:
+only `base`, `link`, `meta`, `noscript`, `script`, `style`, `template`,
+and `title` tags are legal children.
+
 ## href-style
 
 Default: `false`
@@ -155,7 +171,11 @@ Default: `false`
 
 If set, each `html` tag must have a `lang` attribute.
 
-This is considered a best practice by the [California State University: San Bernardino](http://webaccessibility.csusb.edu/guidelines/syntaxValidation.html).
+## html-valid-content-model
+
+If set, the content-model of the <html> element will be enforced:
+at most one <head> and one <body> tag may appear, in that order.
+No other tags are allowed.
 
 ## id-class-ignore-regex
 
@@ -183,8 +203,7 @@ given format. May be overridden by `class-style` for `class`es.
 
 ## id-no-dup
 
-If set, values for the `id` attribute may not be duplicated across
-elements.
+If set, values for the `id` attribute may not be duplicated across elements.
 
 ## img-req-alt
 
@@ -224,6 +243,16 @@ character is not `<`. This is known as continuation indent because it
 enables the user to continue tags onto multiple lines while aligning the
 attribute names.
 
+## input-radio-req-name
+
+If set, each radio-type input must have a nonempty name attribute.
+
+## input-req-label
+
+Default: `false`
+
+If set, a label is required for text and radio input elements.
+
 ## label-req-for
 
 If set, each `label` tab must have a `for` attribute.
@@ -232,6 +261,15 @@ by allowing the user to focus an input by clicking on the label.
 
 See [MDN: label element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label)
 and [MDN: How to structure an HTML form](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/Forms/How_to_structure_an_HTML_form).
+
+## lang-style
+
+Default: "case"
+
+If set, the lang tag must have a valid form (`xx-YY`, where `xx` is a
+valid language code and `YY` is a valid country code). If the value is
+equal to "case", the tag must be capitalized conventionally (with the
+language code lowercase and the country code uppercase).
 
 ## line-end-style
 
@@ -261,14 +299,20 @@ can be excluded with regex `href`.
 
 ## spec-char-escape
 
-If set, special characters in text and attributes (e.g. `>`) must be
-escaped.
+If set, special characters in text and attributes (e.g. `>`) must be escaped.
 
 ## table-req-caption
 
 Default: `false`
 
 If set, each `table` must contain at least one `caption` tag.
+
+## table-req-header
+
+Default: `false`
+
+If set, each `table` tag must contain a header: a `thead` tag
+or a `tr` tag with a `th` child.
 
 ## tag-bans
 
@@ -282,13 +326,6 @@ name. Tags with any of the given names are disallowed.
 If set, tags must be closed. Because htmlparser2 does not match tags
 case-insensitively, tags whose closing tag has a different case than the
 opening tag may be detected by this option rather than `tag-name-match`.
-
-## tag-limit-top-level
-
-Default: `false`
-
-If set, only `<head>` and `<body>` elements may be direct children of the
-`<html>` tag.
 
 ## tag-name-lowercase
 
