@@ -23,8 +23,7 @@ for the actual regular expressions attached to these options.
 
 ## attr-bans
 
-Default: `['align', 'background', 'bgcolor', 'border', 'frameborder',
-'longdesc', 'marginwidth', 'marginheight', 'scrolling', 'style', 'width']`
+Default: `['align', 'background', 'bgcolor', 'border', 'frameborder', 'longdesc', 'marginwidth', 'marginheight', 'scrolling', 'style', 'width']`
 
 The value of this option is a list of strings, each of which is an
 attribute name.
@@ -251,7 +250,10 @@ If set, each radio-type input must have a nonempty name attribute.
 
 Default: `false`
 
-If set, a label is required for text and radio input elements.
+If set, each text or radio input element must have an associated `label`
+element. The label may be a parent of the input element, or may identify
+the element it labels using its `for` attribute, which must match the
+input's `id` (or `name`, for text inputs) attribute.
 
 ## label-req-for
 
