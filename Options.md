@@ -15,6 +15,7 @@ specifier is a requirement on the form of a string.
 * "camel": camelCase (or CamelCase).
 * "bem": The BEM (block, element, modifier) syntax.
 * An arbitrary Javascript RegExp object.
+* A string matching Javascript's RegExp format (like '/^[a-z]+$/g').
 
 Each of the named formats allows digits to be used in addition to letters
 after the first letter in each word. See `lib/knife/get_format_test.js`
@@ -33,7 +34,7 @@ Attributes with any of the given names are disallowed.
 
 Default: `false`
 
-The value is either a string giving a regular expression or `false`. If
+A string giving a regular expression, a RegExp object, or `false`. If
 set, `attr`s with names matching the given regular expression are ignored
 for the `attr-name-style` rule. For example, excluding `{{...}}` names
 used by Angular and other templating methods can be done with the regex
@@ -294,7 +295,7 @@ is a number, the length of each line must not exceed that number.
 
 Default: `false`
 
-The value is either a string giving a regular expression or `false`. If
+A string giving a regular expression, a RegExp object, or `false`. If
 set, lines with names matching the given regular expression are ignored
 for the `line-length` rule. For example, lines with long `href` attributes
 can be excluded with regex `href`.
