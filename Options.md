@@ -42,7 +42,7 @@ used by Angular and other templating methods can be done with the regex
 
 ## attr-name-style
 
-Default: "lowercase"
+Default: "dash"
 
 A format specifier, or `false`. If set, attribute names must conform to
 the given format.
