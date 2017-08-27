@@ -18,7 +18,7 @@ specifier is a requirement on the form of a string.
 * A string matching Javascript's RegExp format (like '/^[a-z]+$/g').
 
 Each of the named formats allows digits to be used in addition to letters
-after the first letter in each word. See `lib/knife/get_format_test.js`
+after the first letter in each word. See `lib/process_option.js`
 for the actual regular expressions attached to these options.
 
 
@@ -65,8 +65,8 @@ If set, the same attribute name cannot be repeated within a single tag.
 
 If set, unsafe characters may not be used in attribute values.
 The unsafe characters are those whose unicode values lie in the ranges
-0000-001f, 007f-009f, 00ad, 0600-0604, 070f, 17b4, 17b5,
-200c-200f, 2028-202f, 2060-206f, feff, fff0-ffff.
+0000-0009, 000b-000c, 000e-001f, 007f-009f, 00ad, 0600-0604, 070f,
+17b4, 17b5, 200c-200f, 2028-202f, 2060-206f, feff, fff0-ffff.
 
 ## attr-order
 
@@ -351,6 +351,18 @@ Default: `false`
 The void elements are `area`, `base`, `br`, `col`, `embed`, `hr`, `img`,
 `input`, `keygen`, `link`, `menuitem`, `meta`, `param`, `source`, `track`,
 and `wbr`.
+
+## text-ignore-regex
+
+Default: `false`
+
+A string giving a regular expression, a RegExp object, or `false`. If
+set, text matching the given regular expression is ignored by rules
+which apply to raw text (currently, just `spec-char-escape`).
+For example, `\[{.*?}\]` will exclude text wrapped in `[{...}]`.
+Note that such text may still cause the input html to parse incorrectly,
+which could result in errors in other rules later. To remove such text
+before parsing, use `raw-ignore-regex`.
 
 ## title-max-len
 
