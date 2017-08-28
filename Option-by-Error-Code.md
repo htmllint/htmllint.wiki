@@ -4,7 +4,7 @@ and may become out of date.
 
 Code | Corresponding options
 ---- | -------
-E000 | E000
+E000 | (invalid error code)
 E001 | attr-bans
 E002 | attr-name-style, attr-name-ignore-regex
 E003 | attr-no-dup
