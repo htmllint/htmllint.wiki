@@ -3,7 +3,7 @@
 ### User Docs
 * [[Running htmllint|running]]
 * [[Options List|options]]
-* [[Options by Error Code|option-error-code]]
+* [[Options by Error Code|option-by-error-code]]
 * [[Inline Configuration|inline-configurations]]
 
 ### Development Docs
