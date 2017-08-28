@@ -96,6 +96,10 @@ Boolean attributes such as `hidden` and `checked` do not require values,
 but no attribute may have an equals sign but no value after it, like
 `<div class=></div>`, as this is invalid html.
 
+## attr-validate
+
+If set, attributes in a tag must be well-formed.
+
 ## class-no-dup
 
 If set, the same class name cannot be repeated within a `class` attribute.
