@@ -304,6 +304,13 @@ set, lines with names matching the given regular expression are ignored
 for the `line-length` rule. For example, lines with long `href` attributes
 can be excluded with regex `href`.
 
+## maxerr
+
+Default: `undefined`
+
+A nonnegative integer, or `false`. If it is a positive integer, limit
+output to at most that many issues.
+
 ## spec-char-escape
 
 If set, special characters in text and attributes (e.g. `>`) must be escaped.
