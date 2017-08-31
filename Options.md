@@ -306,10 +306,21 @@ can be excluded with regex `href`.
 
 ## maxerr
 
-Default: `undefined`
+Default: `false`
 
 A nonnegative integer, or `false`. If it is a positive integer, limit
 output to at most that many issues.
+
+## raw-ignore-regex
+
+Default: `false`
+
+A string giving a regular expression, a RegExp object, or `false`. If
+set, text matching the given regular expression is removed before any
+parsing or linting occurs.
+This option cannot be configured in-line, but it can be set to a value
+such as `/\<\!-- htmllint ignore --\>[^]*?\<\!-- htmllint unignore --\>/`
+to allow some control using comment tags.
 
 ## spec-char-escape
 
