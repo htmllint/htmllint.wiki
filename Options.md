@@ -304,6 +304,10 @@ set, lines with names matching the given regular expression are ignored
 for the `line-length` rule. For example, lines with long `href` attributes
 can be excluded with regex `href`.
 
+## line-no-trailing-whitespace
+
+If set, lines may not end with whitespace characters.
+
 ## maxerr
 
 Default: `false`
