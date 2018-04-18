@@ -372,6 +372,12 @@ are checked by `tag-name-match`.
 
 If set, tag names must match (including case).
 
+## tag-req-attr
+
+Default: `false`
+
+If set, specified attributes should be present on the specified tag.
+
 ## tag-self-close
 
 Default: `false`
