@@ -54,3 +54,11 @@ E046 | html-valid-content-model
 E047 | head-valid-content-model
 E048 | (none)
 E049 | attr-validate
+E050 | (none)
+E051 | (none)
+E052 | (none)
+E053 | (none)
+E054 | (none)
+E055 | line-no-trailing-whitespace
+E056 | indent-delta
+E057 | tag-req-attr
