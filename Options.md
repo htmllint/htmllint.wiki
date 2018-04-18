@@ -219,6 +219,13 @@ If set, values for the `id` attribute may not be duplicated across elements.
 
 If set, a source must be given for each `img` tag.
 
+## indent-delta
+
+Default: `false`
+
+If set, check wether or not two consecutive lines have an indentation delta
+in the range [-1, 1].
+
 ## indent-style
 
 Default: "nonmixed"
