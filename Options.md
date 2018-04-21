@@ -176,8 +176,8 @@ If set, each `html` tag must have a `lang` attribute.
 
 ## html-valid-content-model
 
-If set, the content-model of the <html> element will be enforced:
-at most one <head> and one <body> tag may appear, in that order.
+If set, the content-model of the `html` element will be enforced:
+at most one `head` and one `body` tag may appear, in that order.
 No other tags are allowed.
 
 ## id-class-ignore-regex
@@ -313,6 +313,11 @@ can be excluded with regex `href`.
 ## line-no-trailing-whitespace
 
 If set, lines may not end with whitespace characters.
+
+## link-req-noopener
+
+If set, each `a` tag with `target="_blank"` must have a
+`rel="noopener"` or `rel="noreferrer"` attribute.
 
 ## maxerr
 
