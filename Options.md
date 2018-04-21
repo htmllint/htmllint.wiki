@@ -192,10 +192,10 @@ used by Angular and other templating methods can be done with the regex
 
 ## id-class-no-ad
 
-If set, the values for the `id` and `class` attributes may not
-use the word "ad".
-This rule only restricts cases of the substring "ad" surrounded by
-non-alphanumeric characters.
+If set, values for the `id` and `class` attributes may not use the word
+"ad", "banner", or "social".
+This rule only bans those words when not adjacent to other alphanumeric
+characters. Thus words like "gradient" are still allowed.
 
 ## id-class-style
 
