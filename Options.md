@@ -167,6 +167,7 @@ Default: `false`
 * "absolute": All `href` tags must use absolute URLs.
 * "relative": All `href` tags must use relative URLs.
 * `false`: No restriction.
+Links to fragments (that is, those starting with `#`) are not checked.
 
 ## html-req-lang
 
