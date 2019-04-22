@@ -26,7 +26,7 @@ for the actual regular expressions attached to these options.
 Default: `['align', 'background', 'bgcolor', 'border', 'frameborder', 'longdesc', 'marginwidth', 'marginheight', 'scrolling', 'style', 'width']`
 
 The value of this option is a list of strings, each of which is an
-attribute name.
+attribute name or regular expression matching attribute names.
 Attributes with any of the given names are disallowed.
 
 ## attr-name-ignore-regex
@@ -99,6 +99,13 @@ but no attribute may have an equals sign but no value after it, like
 
 If set, attributes in a tag must be well-formed.
 
+## button-req-content
+
+Default: `false`
+
+WCAG rule [73](http://oaa-accessibility.org/wcag20/rule/78/):
+Each `button` element must contain content.
+
 ## class-no-dup
 
 If set, the same class name cannot be repeated within a `class` attribute.
@@ -132,6 +139,13 @@ Default: `false`
 Default: `false`
 
 If set, the doctype element must specify html5.
+
+## fieldset-contains-legend
+
+Default: `false`
+
+WCAG rule [73](http://oaa-accessibility.org/wcag20/rule/73/):
+Each `fieldset` element should contain a `legend` element.
 
 ## fig-req-figcaption
 
@@ -254,6 +268,13 @@ character is not `<`. This is known as continuation indent because it
 enables the user to continue tags onto multiple lines while aligning the
 attribute names.
 
+## input-btn-req-value-or-title
+
+Default: `false`
+
+WCAG rule [77](http://oaa-accessibility.org/wcag20/rule/77/):
+Input elements where type=[button|submit|reset] must have a `value` or `title` attribute.
+
 ## input-radio-req-name
 
 If set, each radio-type input must have a nonempty name attribute.
@@ -266,6 +287,13 @@ If set, each text or radio input element must have an associated `label`
 element. The label may be a parent of the input element, or may identify
 the element it labels using its `for` attribute, which must match the
 input's `id` (or `name`, for text inputs) attribute.
+
+## label-no-enc-textarea-or-select
+
+Default: `false`
+
+WCAG rule [74](http://oaa-accessibility.org/wcag20/rule/74/):
+The `label` element should not encapsulate `select` and `textarea` elements.
 
 ## label-req-for
 
@@ -314,6 +342,15 @@ can be excluded with regex `href`.
 ## line-no-trailing-whitespace
 
 If set, lines may not end with whitespace characters.
+
+## link-min-length-4
+
+Default: `false`
+
+WCAG rule [38](http://oaa-accessibility.org/wcag20/rule/38/):
+Link text should be as least four 4 characters long.
+
+This rule is applied only to `a` tags with a nonempty `href` attribute.
 
 ## link-req-noopener
 
