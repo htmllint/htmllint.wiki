@@ -103,7 +103,7 @@ If set, attributes in a tag must be well-formed.
 
 Default: `false`
 
-WCAG rule [73](http://oaa-accessibility.org/wcag20/rule/78/):
+WCAG rule [78](http://oaa-accessibility.org/wcag20/rule/78/):
 Each `button` element must contain content.
 
 ## class-no-dup
